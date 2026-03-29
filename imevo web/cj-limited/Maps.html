@@ -1,0 +1,967 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMEVO Limited – Route Coverage Map</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root {
+      --charcoal: #1C1C1E;
+      --navy: #0D1B2A;
+      --navy-mid: #1A3050;
+      --brown: #7B4F2E;
+      --brown-light: #A0673A;
+      --brown-pale: #C49A72;
+      --offwhite: #F7F4EF;
+      --white: #FFFFFF;
+      --text-muted: #888880;
+      --ff-head: 'Barlow Condensed', sans-serif;
+      --ff-body: 'DM Sans', sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%;
+      font-family: var(--ff-body);
+      background: var(--navy);
+      overflow: hidden
+    }
+
+    .app {
+      display: flex;
+      height: 100vh
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 300px;
+      flex-shrink: 0;
+      background: var(--charcoal);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 10;
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.4)
+    }
+
+    .sidebar-header {
+      background: var(--navy);
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      flex-shrink: 0
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      background: var(--brown);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-head);
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff
+    }
+
+    .logo-name {
+      font-family: var(--ff-head);
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      letter-spacing: 1px;
+      text-transform: uppercase
+    }
+
+    .logo-sub {
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.3);
+      letter-spacing: 1.5px;
+      text-transform: uppercase
+    }
+
+    .sidebar-title {
+      font-family: var(--ff-head);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--brown-pale);
+      margin-bottom: 3px
+    }
+
+    .sidebar-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.3)
+    }
+
+    .routes-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.1) transparent
+    }
+
+    .routes-list::-webkit-scrollbar {
+      width: 3px
+    }
+
+    .routes-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px
+    }
+
+    .route-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 7px;
+      padding: 12px 14px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.22s ease;
+      position: relative;
+      overflow: hidden
+    }
+
+    .route-btn::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      border-radius: 3px 0 0 3px;
+      transition: all 0.22s ease
+    }
+
+    .route-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.13);
+      transform: translateX(2px)
+    }
+
+    .route-btn.active {
+      transform: translateX(3px)
+    }
+
+    .route-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px
+    }
+
+    .route-label {
+      font-family: var(--ff-head);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase
+    }
+
+    .route-badge {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 9px;
+      opacity: 0.85
+    }
+
+    .route-desc {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.35);
+      line-height: 1.4
+    }
+
+    .route-preview {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.28);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: none;
+      line-height: 1.5
+    }
+
+    .route-btn.active .route-preview {
+      display: block;
+      color: rgba(255, 255, 255, 0.48)
+    }
+
+    .sidebar-footer {
+      padding: 12px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+      line-height: 1.5
+    }
+
+    .sidebar-footer strong {
+      color: rgba(255, 255, 255, 0.38)
+    }
+
+    /* ── MAP ── */
+    .map-wrap {
+      flex: 1;
+      position: relative
+    }
+
+    #map {
+      width: 100%;
+      height: 100%
+    }
+
+    /* ── INFO CARD ── */
+    .info-card {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(13, 27, 42, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 14px 16px;
+      z-index: 1000;
+      width: 235px;
+      backdrop-filter: blur(10px);
+      display: none
+    }
+
+    .info-card.on {
+      display: block
+    }
+
+    .info-card-title {
+      font-family: var(--ff-head);
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 2px
+    }
+
+    .info-card-meta {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.35);
+      margin-bottom: 10px
+    }
+
+    .info-stops {
+      max-height: 240px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.08) transparent
+    }
+
+    .info-stop {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.6)
+    }
+
+    .info-stop:last-child {
+      border-bottom: none
+    }
+
+    .stop-n {
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.2);
+      min-width: 16px
+    }
+
+    .stop-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0
+    }
+
+    /* ── LOADING SPINNER ── */
+    .loader {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px
+    }
+
+    .loader.on {
+      display: flex
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top-color: var(--brown-pale);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .loader-text {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      font-family: var(--ff-body)
+    }
+
+    /* ── HINT ── */
+    .hint {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(13, 27, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 40px;
+      padding: 8px 18px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.45);
+      z-index: 1000;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.4s ease
+    }
+
+    .hint.off {
+      opacity: 0
+    }
+
+    /* ── ERROR TOAST ── */
+    .toast {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(180, 50, 50, 0.9);
+      border-radius: 40px;
+      padding: 8px 18px;
+      font-size: 11px;
+      color: #fff;
+      z-index: 1001;
+      white-space: nowrap;
+      display: none
+    }
+
+    .toast.on {
+      display: block
+    }
+
+    /* ── LEAFLET OVERRIDES ── */
+    .leaflet-container {
+      background: #0D1B2A
+    }
+
+    .leaflet-control-zoom {
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      background: rgba(13, 27, 42, 0.9) !important
+    }
+
+    .leaflet-control-zoom a {
+      color: rgba(255, 255, 255, 0.55) !important;
+      background: transparent !important;
+      border-color: rgba(255, 255, 255, 0.07) !important
+    }
+
+    .leaflet-control-zoom a:hover {
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #fff !important
+    }
+
+    .leaflet-control-attribution {
+      background: rgba(13, 27, 42, 0.65) !important;
+      color: rgba(255, 255, 255, 0.18) !important;
+      font-size: 8px !important
+    }
+
+    .leaflet-control-attribution a {
+      color: rgba(255, 255, 255, 0.28) !important
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 8px !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important
+    }
+
+    .leaflet-popup-tip {
+      background: #fff !important
+    }
+
+    @media(max-width:680px) {
+      .app {
+        flex-direction: column
+      }
+
+      .sidebar {
+        width: 100%;
+        height: 160px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+        z-index: 2000;
+      }
+
+      .routes-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .info-card {
+        top: auto;
+        bottom: 14px;
+        right: 8px;
+        left: 8px;
+        width: auto
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="logo-mark">IMEVO</div>
+          <div>
+            <div class="logo-name">IMEVO Limited</div>
+            <div class="logo-sub">Transport & Logistics</div>
+          </div>
+        </div>
+        <div class="sidebar-title">Route Coverage</div>
+        <div class="sidebar-sub">Tap a route.</div>
+      </div>
+      <div class="routes-list" id="list"></div><br />
+      <div class="sidebar-footer"><strong>7 routes</strong> across Kenya &amp; East Africa</div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-wrap">
+      <div id="map"></div>
+
+      <!-- Loading overlay -->
+      <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <div class="loader-text" id="loaderText">Loading road route…</div>
+      </div>
+
+      <!-- Info card -->
+      <div class="info-card" id="card">
+        <div class="info-card-title" id="cardTitle"></div>
+        <div class="info-card-meta" id="cardMeta"></div>
+        <div class="info-stops" id="cardStops"></div>
+      </div>
+
+      <div class="hint" id="hint">← Select a route to explore coverage</div>
+      <div class="toast" id="toast">Could not load road data. Check internet connection.</div>
+    </div>
+
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // ═══════════════════════════════════════════════════════
+    // ROUTE DEFINITIONS  (waypoints in road-logical order)
+    // ═══════════════════════════════════════════════════════
+    const ROUTES = [
+      {
+        id: 'r0', color: '#60A5FA',
+        label: 'Route 00 – Nairobi Metro',
+        desc: 'Nairobi & satellite towns',
+        stops: [
+          { n: 'Nairobi CBD', lat: -1.2921, lng: 36.8219 },
+          { n: 'Kiambu', lat: -1.1712, lng: 36.8359 },
+          { n: 'Githunguri', lat: -1.0706, lng: 36.7178 },
+          { n: 'Kimende', lat: -1.0633, lng: 36.6514 },
+          { n: 'Limuru', lat: -1.1120, lng: 36.6420 },
+          { n: 'Kikuyu', lat: -1.2455, lng: 36.6643 },
+          { n: 'Ongata Rongai', lat: -1.3960, lng: 36.7451 },
+          { n: 'Kitengela', lat: -1.4743, lng: 36.9609 },
+          { n: 'Athi River', lat: -1.4558, lng: 36.9785 },
+          { n: 'Mlolongo', lat: -1.3780, lng: 36.9760 },
+          { n: 'Utawala', lat: -1.2720, lng: 36.9830 },
+          { n: 'Ruiru', lat: -1.1440, lng: 36.9608 },
+        ]
+      },
+      {
+        id: 'r1', color: '#34D399',
+        label: 'Route 1 – Nyanza / Western',
+        desc: 'Kisumu, Siaya, Busia, Kericho',
+        stops: [
+          { n: 'Kericho', lat: -0.3670, lng: 35.2863 },
+          { n: 'Londiani', lat: -0.1520, lng: 35.5920 },
+          { n: 'Fort Tenan', lat: -0.2700, lng: 35.0780 },
+          { n: 'Awasi', lat: -0.0920, lng: 35.0500 },
+          { n: 'Muhoroni', lat: -0.1548, lng: 35.1940 },
+          { n: 'Sondu', lat: -0.3520, lng: 34.9820 },
+          { n: 'Ahero', lat: -0.1700, lng: 34.9200 },
+          { n: 'Kisumu', lat: -0.0917, lng: 34.7680 },
+          { n: 'Kombewa', lat: 0.0400, lng: 34.5600 },
+          { n: 'Maseno', lat: 0.0000, lng: 34.5980 },
+          { n: 'Luanda', lat: 0.0800, lng: 34.5500 },
+          { n: 'Yala', lat: 0.1026, lng: 34.5340 },
+          { n: 'Akala', lat: 0.2000, lng: 34.6000 },
+          { n: 'Sega', lat: 0.2280, lng: 34.5000 },
+          { n: 'Siaya', lat: 0.0612, lng: 34.2888 },
+          { n: 'Ugunja', lat: 0.1920, lng: 34.3120 },
+          { n: 'Bondo', lat: 0.2960, lng: 34.2664 },
+          { n: 'Usenge', lat: 0.0630, lng: 34.0500 },
+          { n: 'Port Victoria', lat: 0.0868, lng: 33.9715 },
+          { n: 'Funyula', lat: 0.3520, lng: 34.0230 },
+          { n: 'Katitu', lat: 0.3400, lng: 34.2400 },
+          { n: 'Nambale', lat: 0.5020, lng: 34.2820 },
+          { n: 'Bumala', lat: 0.5920, lng: 34.2000 },
+          { n: 'Busia', lat: 0.4608, lng: 34.1109 },
+          { n: 'Kabianga', lat: -0.3120, lng: 35.1500 },
+          { n: 'Kapsoit', lat: -0.2600, lng: 35.3800 },
+          { n: 'Roret', lat: -0.4200, lng: 35.3100 },
+          { n: 'Brooke', lat: -0.3800, lng: 35.2200 },
+          { n: 'Tulwet', lat: -0.2800, lng: 35.4800 },
+          { n: 'Taplotin', lat: -0.1200, lng: 35.4500 },
+          { n: 'Holu', lat: -0.4800, lng: 35.2500 },
+        ]
+      },
+      {
+        id: 'r2', color: '#FBBF24',
+        label: 'Route 2 – Western / Rift Valley',
+        desc: 'Kakamega, Eldoret, Kitale, Bungoma',
+        stops: [
+          { n: 'Sabatia', lat: 0.0480, lng: 34.6550 },
+          { n: 'Chavakali', lat: 0.0800, lng: 34.6300 },
+          { n: 'Kakamega', lat: 0.2827, lng: 34.7519 },
+          { n: 'Mumias', lat: 0.3356, lng: 34.4871 },
+          { n: 'Butere', lat: 0.1996, lng: 34.4932 },
+          { n: 'Khayega', lat: 0.2500, lng: 34.5500 },
+          { n: 'Shikunga', lat: 0.3500, lng: 34.5800 },
+          { n: 'Ekero', lat: 0.2000, lng: 34.6500 },
+          { n: 'Shamakhokho', lat: 0.1300, lng: 34.6800 },
+          { n: 'Mbale (Vihiga)', lat: 0.0382, lng: 34.7080 },
+          { n: 'Kaburengu', lat: 0.4400, lng: 34.7600 },
+          { n: 'Malaba', lat: 0.6325, lng: 34.2615 },
+          { n: 'Bungoma', lat: 0.5635, lng: 34.5609 },
+          { n: 'Webuye', lat: 0.6165, lng: 34.7720 },
+          { n: 'Kimilili', lat: 0.7820, lng: 34.7150 },
+          { n: 'Chwele', lat: 0.6900, lng: 34.5600 },
+          { n: 'Kamukuywa', lat: 0.7000, lng: 34.7200 },
+          { n: 'Turbo', lat: 0.6300, lng: 35.0500 },
+          { n: 'Eldoret', lat: 0.5143, lng: 35.2698 },
+          { n: 'Kandutyi', lat: 0.5800, lng: 34.9200 },
+          { n: 'Kiminini', lat: 0.8940, lng: 34.9640 },
+          { n: 'Kitale', lat: 1.0154, lng: 35.0062 },
+          { n: 'Moi\'s Bridge', lat: 0.7520, lng: 35.0900 },
+          { n: 'Iten', lat: 0.6720, lng: 35.5080 },
+          { n: 'Kabarnet', lat: 0.4928, lng: 35.7427 },
+          { n: 'Eldama Ravine', lat: 0.0502, lng: 35.7210 },
+          { n: 'Kapsabet', lat: 0.2018, lng: 35.0992 },
+          { n: 'Nandi Hills', lat: 0.1010, lng: 35.1810 },
+          { n: 'Mosoriot', lat: 0.3200, lng: 35.1200 },
+          { n: 'Lessos', lat: 0.2440, lng: 35.2800 },
+          { n: 'Serem', lat: 0.1880, lng: 35.3500 },
+          { n: 'Kaptumo', lat: 0.3800, lng: 35.1800 },
+          { n: 'Kabujoi', lat: 0.2900, lng: 34.9500 },
+          { n: 'Luandeti', lat: 0.4800, lng: 34.6200 },
+          { n: 'Marava', lat: 0.6400, lng: 34.4200 },
+          { n: 'Namgoi', lat: 0.8200, lng: 34.9800 },
+          { n: 'Chepterit', lat: 0.5500, lng: 35.1800 },
+          { n: 'Matungo', lat: 0.5100, lng: 34.6400 },
+        ]
+      },
+      {
+        id: 'r3', color: '#F87171',
+        label: 'Route 3 – South Nyanza / Narok',
+        desc: 'Kisii, Homa Bay, Migori, Narok',
+        stops: [
+          { n: 'Narok', lat: -1.0800, lng: 35.8700 },
+          { n: 'Ntulele', lat: -1.2000, lng: 35.6800 },
+          { n: 'Ololunga', lat: -1.0000, lng: 35.5200 },
+          { n: 'Mulot', lat: -0.8800, lng: 35.5300 },
+          { n: 'Bomet', lat: -0.7862, lng: 35.3400 },
+          { n: 'Longisa', lat: -0.8300, lng: 35.3900 },
+          { n: 'Kaplong', lat: -0.8200, lng: 35.1800 },
+          { n: 'Sotik', lat: -0.6800, lng: 35.1200 },
+          { n: 'Litein', lat: -0.5800, lng: 35.2600 },
+          { n: 'Kebirigo', lat: -0.6600, lng: 34.8600 },
+          { n: 'Nyamira', lat: -0.5636, lng: 34.9352 },
+          { n: 'Nyansiongo', lat: -0.7900, lng: 34.9200 },
+          { n: 'Keroka', lat: -0.7300, lng: 34.9700 },
+          { n: 'Kisii', lat: -0.6817, lng: 34.7667 },
+          { n: 'Suneka', lat: -0.7400, lng: 34.6800 },
+          { n: 'Oyugis', lat: -0.5680, lng: 34.7300 },
+          { n: 'Rodi', lat: -0.5400, lng: 34.5800 },
+          { n: 'Kendu Bay', lat: -0.3568, lng: 34.6396 },
+          { n: 'Homa Bay', lat: -0.5255, lng: 34.4571 },
+          { n: 'Sindo', lat: -0.5360, lng: 34.1780 },
+          { n: 'Mbita', lat: -0.4236, lng: 34.2028 },
+          { n: 'Rusinga', lat: -0.3800, lng: 34.1500 },
+          { n: 'Sori', lat: -0.6200, lng: 34.1800 },
+          { n: 'Nyamataro', lat: -0.9000, lng: 34.5600 },
+          { n: 'Migori', lat: -1.0634, lng: 34.4731 },
+          { n: 'Kadongo', lat: -0.9200, lng: 34.4500 },
+          { n: 'Magena', lat: -1.0300, lng: 34.5100 },
+          { n: 'Sirare', lat: -1.1820, lng: 34.3950 },
+          { n: 'Isebania', lat: -1.2620, lng: 34.5430 },
+          { n: 'Kehancha', lat: -1.1000, lng: 34.6050 },
+          { n: 'Trans Mara', lat: -1.1500, lng: 34.9500 },
+          { n: 'Kilgoris', lat: -1.0048, lng: 34.8803 },
+        ]
+      },
+      {
+        id: 'r4', color: '#A78BFA',
+        label: 'Route 4 – Eastern / Ukambani',
+        desc: 'Machakos, Kitui, Makueni, Mwingi',
+        stops: [
+          { n: 'Nairobi', lat: -1.2921, lng: 36.8219 },
+          { n: 'Tala', lat: -1.3900, lng: 37.2900 },
+          { n: 'Kangundo', lat: -1.3600, lng: 37.3400 },
+          { n: 'Masii', lat: -1.4400, lng: 37.4100 },
+          { n: 'Wamunyu', lat: -1.5200, lng: 37.4600 },
+          { n: 'Machakos', lat: -1.5177, lng: 37.2634 },
+          { n: 'Katanga', lat: -1.4800, lng: 37.3400 },
+          { n: 'Kivaa', lat: -1.5500, lng: 37.3200 },
+          { n: 'Nguluni', lat: -1.5800, lng: 37.4200 },
+          { n: 'Kitui', lat: -1.3668, lng: 38.0103 },
+          { n: 'Nguni', lat: -1.6500, lng: 38.0400 },
+          { n: 'Kisasi', lat: -1.7200, lng: 37.8800 },
+          { n: 'Mwingi', lat: -0.9300, lng: 38.0600 },
+          { n: 'Kithimani', lat: -0.9800, lng: 37.7400 },
+          { n: 'Matuu', lat: -1.0270, lng: 37.5600 },
+          { n: 'Kamuongo', lat: -1.1200, lng: 37.6800 },
+          { n: 'Masinga', lat: -1.0960, lng: 37.5850 },
+          { n: 'Mutomo', lat: -1.8400, lng: 38.2000 },
+          { n: 'Kathonzweni', lat: -1.7000, lng: 37.4800 },
+          { n: 'Wote', lat: -1.7849, lng: 37.6360 },
+          { n: 'Makueni', lat: -1.8043, lng: 37.6205 },
+          { n: 'Kaewa', lat: -2.0200, lng: 37.5800 },
+          { n: 'Nunguni', lat: -1.9000, lng: 37.5500 },
+          { n: 'Mukaa', lat: -1.8700, lng: 37.3800 },
+          { n: 'Mbooni', lat: -1.7600, lng: 37.3200 },
+          { n: 'Kikima', lat: -1.8100, lng: 37.2200 },
+          { n: 'Motwate', lat: -1.8800, lng: 37.2900 },
+        ]
+      },
+      {
+        id: 'r5', color: '#FB923C',
+        label: 'Route 6 – Rift Valley / Nakuru',
+        desc: 'Naivasha, Nakuru, Nyahururu, Ravine',
+        stops: [
+          { n: 'Naivasha', lat: -0.7167, lng: 36.4319 },
+          { n: 'Gil Gil', lat: -0.5000, lng: 36.3200 },
+          { n: 'Kikopey', lat: -0.4800, lng: 36.2800 },
+          { n: 'Subukia', lat: -0.2700, lng: 36.1800 },
+          { n: 'Nakuru', lat: -0.3031, lng: 36.0800 },
+          { n: 'Ngata', lat: -0.3300, lng: 36.0200 },
+          { n: 'Kiamunyi', lat: -0.2800, lng: 36.0500 },
+          { n: 'Lanet', lat: -0.2500, lng: 36.0900 },
+          { n: 'Flyover', lat: -0.3200, lng: 35.9800 },
+          { n: 'Rongai', lat: -0.3700, lng: 35.8500 },
+          { n: 'Njoro', lat: -0.3400, lng: 35.9300 },
+          { n: 'Keringet', lat: -0.3900, lng: 35.7000 },
+          { n: 'Molo', lat: -0.2500, lng: 35.7300 },
+          { n: 'Elburgon', lat: -0.1700, lng: 35.7000 },
+          { n: 'Eldama Ravine', lat: 0.0502, lng: 35.7210 },
+          { n: 'Nyahururu', lat: 0.0333, lng: 36.3600 },
+          { n: 'Rumuruti', lat: 0.2700, lng: 36.5300 },
+          { n: 'Nyandarua', lat: -0.1800, lng: 36.3700 },
+          { n: 'Olkalou', lat: -0.2711, lng: 36.3882 },
+          { n: 'Njabini', lat: -0.5800, lng: 36.6100 },
+          { n: 'Kinangop', lat: -0.6200, lng: 36.5800 },
+        ]
+      },
+      {
+        id: 'r6', color: '#2DD4BF',
+        label: 'Route 7 – Coast / South East',
+        desc: 'Nairobi–Mombasa, Coast, hinterland',
+        stops: [
+          { n: 'Nairobi', lat: -1.2921, lng: 36.8219 },
+          { n: 'Emali', lat: -2.0870, lng: 37.5015 },
+          { n: 'Makindu', lat: -2.2800, lng: 37.8300 },
+          { n: 'Mtito Andei', lat: -2.6840, lng: 38.1730 },
+          { n: 'Voi', lat: -3.3960, lng: 38.5610 },
+          { n: 'Mwatate', lat: -3.5080, lng: 38.3730 },
+          { n: 'Taveta', lat: -3.3968, lng: 37.6825 },
+          { n: 'Loitoktok', lat: -2.9038, lng: 37.5270 },
+          { n: 'Wundanyi', lat: -3.3972, lng: 38.3572 },
+          { n: 'Samburu (Coast)', lat: -3.7200, lng: 39.3500 },
+          { n: 'Mariakani', lat: -3.8720, lng: 39.4530 },
+          { n: 'Mombasa', lat: -4.0435, lng: 39.6682 },
+          { n: 'Mtongwe', lat: -4.0700, lng: 39.6500 },
+          { n: 'Nyali', lat: -4.0167, lng: 39.7180 },
+          { n: 'Bandari', lat: -4.0500, lng: 39.6600 },
+          { n: 'Kwale', lat: -4.1733, lng: 39.4522 },
+          { n: 'Ukunda', lat: -4.2900, lng: 39.5700 },
+          { n: 'Diani', lat: -4.3176, lng: 39.5740 },
+          { n: 'Kilifi', lat: -3.6304, lng: 39.8499 },
+          { n: 'Watamu', lat: -3.3589, lng: 39.9800 },
+          { n: 'Malindi', lat: -3.2175, lng: 40.1169 },
+          { n: 'Lamu', lat: -2.2694, lng: 40.9020 },
+          { n: 'Kambu', lat: -2.5200, lng: 38.0000 },
+          { n: 'Mutitono', lat: -3.6000, lng: 38.8000 },
+          { n: 'Kiritiri', lat: -0.6200, lng: 37.6800 },
+        ]
+      }
+    ];
+
+    // ═══════════════════════════════════════════════════════
+    // MAP INIT
+    // ═══════════════════════════════════════════════════════
+    const map = L.map('map', { center: [-0.5, 37.5], zoom: 6, zoomControl: true });
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      attribution: '© OpenStreetMap contributors © CARTO',
+      subdomains: 'abcd', maxZoom: 19
+    }).addTo(map);
+
+    // ═══════════════════════════════════════════════════════
+    // STATE
+    // ═══════════════════════════════════════════════════════
+    let activeId = null;
+    let drawnLayers = [];
+    const routeCache = {}; // cache OSRM results keyed by route id
+
+    // ═══════════════════════════════════════════════════════
+    // BUILD SIDEBAR
+    // ═══════════════════════════════════════════════════════
+    const listEl = document.getElementById('list');
+    ROUTES.forEach(r => {
+      // inject per-route CSS for ::before color + active state
+      const s = document.createElement('style');
+      s.textContent = `
+    .route-btn.${r.id}::before { background:${r.color}; }
+    .route-btn.${r.id}.active  { border-color:${r.color}33!important; background:${r.color}0e!important; }
+  `;
+      document.head.appendChild(s);
+
+      const btn = document.createElement('button');
+      btn.className = `route-btn ${r.id}`;
+      btn.dataset.id = r.id;
+      const prev = r.stops.slice(0, 6).map(s => s.n).join(' · ') + (r.stops.length > 6 ? ` +${r.stops.length - 6} more` : '');
+      btn.innerHTML = `
+    <div class="route-btn-top">
+      <span class="route-label" style="color:${r.color}">${r.label}</span>
+      <span class="route-badge" style="background:${r.color}22;color:${r.color}">${r.stops.length} stops</span>
+    </div>
+    <div class="route-desc">${r.desc}</div>
+    <div class="route-preview">${prev}</div>
+  `;
+      btn.addEventListener('click', () => toggleRoute(r.id));
+      listEl.appendChild(btn);
+    });
+
+    // ═══════════════════════════════════════════════════════
+    // OSRM — fetch road-following geometry for a route
+    // OSRM public demo server supports up to ~100 waypoints
+    // We split into legs of max 25 stops and stitch them
+    // ═══════════════════════════════════════════════════════
+    const OSRM_BASE = 'https://router.project-osrm.org/route/v1/driving';
+
+    async function fetchRoadGeometry(stops) {
+      const CHUNK = 24; // max waypoints per OSRM call (keep under 25)
+      let allCoords = [];
+
+      // split stops into overlapping chunks so route is continuous
+      for (let i = 0; i < stops.length - 1; i += CHUNK - 1) {
+        const chunk = stops.slice(i, i + CHUNK);
+        const coordStr = chunk.map(s => `${s.lng},${s.lat}`).join(';');
+        const url = `${OSRM_BASE}/${coordStr}?overview=full&geometries=geojson&continue_straight=false`;
+
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`OSRM error ${res.status}`);
+        const data = await res.json();
+        if (!data.routes || !data.routes[0]) throw new Error('No route returned');
+
+        const coords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]); // [lng,lat] → [lat,lng]
+
+        if (allCoords.length === 0) {
+          allCoords = coords;
+        } else {
+          // skip first point of new chunk to avoid duplicate
+          allCoords = allCoords.concat(coords.slice(1));
+        }
+      }
+      return allCoords;
+    }
+
+    // ═══════════════════════════════════════════════════════
+    // TOGGLE ROUTE
+    // ═══════════════════════════════════════════════════════
+    async function toggleRoute(id) {
+      const route = ROUTES.find(r => r.id === id);
+
+      document.querySelectorAll('.route-btn').forEach(b => b.classList.remove('active'));
+
+      if (activeId === id) {
+        clearLayers();
+        activeId = null;
+        document.getElementById('card').classList.remove('on');
+        document.getElementById('hint').classList.remove('off');
+        return;
+      }
+
+      clearLayers();
+      activeId = id;
+      document.querySelector(`.route-btn[data-id="${id}"]`).classList.add('active');
+      document.getElementById('hint').classList.add('off');
+      document.getElementById('toast').classList.remove('on');
+
+      // Show info card immediately with stop list
+      showCard(route);
+
+      // Fit map to bounding box of stops immediately for snappy UX
+      const bounds = L.latLngBounds(route.stops.map(s => [s.lat, s.lng]));
+      map.fitBounds(bounds, { padding: [50, 50] });
+
+      // Place stop markers immediately
+      drawMarkers(route);
+
+      // If cached, draw instantly
+      if (routeCache[id]) {
+        drawRoadLine(route, routeCache[id]);
+        return;
+      }
+
+      // Otherwise fetch OSRM
+      showLoader(`Loading ${route.stops.length} stops along roads…`);
+      try {
+        const coords = await fetchRoadGeometry(route.stops);
+        routeCache[id] = coords;
+        if (activeId === id) { // user might have changed route while loading
+          drawRoadLine(route, coords);
+        }
+      } catch (err) {
+        console.warn('OSRM fetch failed, falling back to straight lines:', err);
+        // Graceful fallback: straight-line polyline
+        const coords = route.stops.map(s => [s.lat, s.lng]);
+        if (activeId === id) drawRoadLine(route, coords, true);
+        document.getElementById('toast').classList.add('on');
+        setTimeout(() => document.getElementById('toast').classList.remove('on'), 4000);
+      } finally {
+        hideLoader();
+      }
+    }
+
+    // ═══════════════════════════════════════════════════════
+    // DRAW HELPERS
+    // ═══════════════════════════════════════════════════════
+    function clearLayers() {
+      drawnLayers.forEach(l => map.removeLayer(l));
+      drawnLayers = [];
+    }
+
+    function drawRoadLine(route, coords, fallback = false) {
+      // glow
+      const glow = L.polyline(coords, {
+        color: route.color, weight: 14, opacity: 0.12,
+        smoothFactor: 1, lineCap: 'round', lineJoin: 'round'
+      }).addTo(map);
+
+      // casing (dark outline for depth)
+      const casing = L.polyline(coords, {
+        color: '#000', weight: 6, opacity: 0.25,
+        smoothFactor: 1, lineCap: 'round', lineJoin: 'round'
+      }).addTo(map);
+
+      // main road line
+      const line = L.polyline(coords, {
+        color: route.color, weight: 4, opacity: 0.95,
+        smoothFactor: 1, lineCap: 'round', lineJoin: 'round',
+        dashArray: fallback ? '6 6' : null
+      }).addTo(map);
+
+      drawnLayers.push(glow, casing, line);
+    }
+
+    function drawMarkers(route) {
+      route.stops.forEach((s, i) => {
+        const terminal = (i === 0 || i === route.stops.length - 1);
+        const sz = terminal ? 14 : 8;
+        const icon = L.divIcon({
+          className: '',
+          iconSize: [sz, sz],
+          iconAnchor: [sz / 2, sz / 2],
+          html: `<div style="
+        width:${sz}px;height:${sz}px;border-radius:50%;
+        background:${terminal ? route.color : '#0d1b2a'};
+        border:${terminal ? 3 : 2}px solid ${route.color};
+        box-shadow:0 0 ${terminal ? 10 : 5}px ${route.color}bb;
+      "></div>`
+        });
+        const m = L.marker([s.lat, s.lng], { icon }).addTo(map)
+          .bindPopup(`
+        <div style="font-family:'DM Sans',sans-serif;padding:2px 4px">
+          <div style="font-weight:600;font-size:13px;color:#1c1c1e;margin-bottom:3px">${s.n}</div>
+          <div style="font-size:10px;color:#999">Stop ${i + 1} of ${route.stops.length}</div>
+          <div style="font-size:11px;font-weight:600;margin-top:3px" style="color:${route.color}">${route.label}</div>
+        </div>
+      `, { maxWidth: 200 });
+        drawnLayers.push(m);
+      });
+    }
+
+    function showCard(route) {
+      document.getElementById('cardTitle').textContent = route.label.split('–')[1]?.trim() || route.label;
+      document.getElementById('cardTitle').style.color = route.color;
+      document.getElementById('cardMeta').textContent = `${route.stops.length} stops · ${route.desc}`;
+      document.getElementById('cardStops').innerHTML = route.stops.map((s, i) => `
+    <div class="info-stop">
+      <span class="stop-n">${String(i + 1).padStart(2, '0')}</span>
+      <div class="stop-dot" style="background:${i === 0 || i === route.stops.length - 1 ? route.color : 'rgba(255,255,255,0.18)'}"></div>
+      <span>${s.n}</span>
+    </div>
+  `).join('');
+      document.getElementById('card').classList.add('on');
+    }
+
+    function showLoader(txt) {
+      document.getElementById('loaderText').textContent = txt || 'Loading road route…';
+      document.getElementById('loader').classList.add('on');
+    }
+    function hideLoader() {
+      document.getElementById('loader').classList.remove('on');
+    }
+
+    // Keyboard shortcut
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && activeId) toggleRoute(activeId);
+    });
+  </script>
+</body>
+
+</html>
+

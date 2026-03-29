@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact & Get a Quote – IMEVO Limited Transport & Logistics</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --charcoal:#1C1C1E;--charcoal-l:#2C2C2E;
+  --navy:#0D1B2A;--navy-mid:#1A3050;
+  --brown:#7B4F2E;--brown-l:#A0673A;--brown-p:#C49A72;
+  --offwhite:#F7F4EF;--offwhite-d:#EDE9E2;
+  --white:#FFFFFF;--muted:#888880;
+  --border:rgba(123,79,46,0.18);
+  --success:#2E7D52;--success-bg:#E8F5EE;
+  --fh:'Barlow Condensed',sans-serif;
+  --fb:'DM Sans',sans-serif;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--offwhite);color:var(--charcoal);overflow-x:hidden}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--navy);color:rgba(255,255,255,0.6);font-size:12px;padding:8px 0}
+.topbar-i{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.topbar a{color:rgba(255,255,255,0.6);text-decoration:none}
+.topbar a:hover{color:var(--brown-p)}
+.tbl,.tbr{display:flex;gap:20px}
+
+/* ── NAVBAR ── */
+nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(13,27,42,0.08)}
+.nav-i{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lm{width:42px;height:42px;background:var(--brown);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:800;font-size:18px;color:#fff}
+.logo-name{font-family:var(--fh);font-weight:800;font-size:20px;color:var(--navy);letter-spacing:1px;text-transform:uppercase}
+.logo-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.nav-links{display:flex;gap:4px;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--charcoal);font-size:14px;font-weight:500;padding:8px 14px;border-radius:4px;transition:.3s var(--ease)}
+.nav-links a:hover{color:var(--brown);background:rgba(123,79,46,0.07)}
+.nav-links a.active{color:var(--brown)}
+.btn-cta{background:var(--brown)!important;color:#fff!important;padding:10px 22px!important;border-radius:4px!important;font-weight:600!important;font-size:13px!important}
+.btn-cta:hover{background:var(--brown-l)!important}
+
+/* ── PAGE HERO ── */
+.page-hero{background:var(--navy);position:relative;overflow:hidden;padding: 50px 0 68px;}
+.ph-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=1400&q=60') center/cover no-repeat;opacity:.1}
+.ph-lines{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,0.025) 0,rgba(255,255,255,0.025) 1px,transparent 1px,transparent 80px)}
+.ph-diag{position:absolute;bottom:-1px;left:0;right:0;height:56px;background:var(--offwhite);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.ph-i{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,0.38);margin-bottom:20px;letter-spacing:.5px}
+.breadcrumb a{color:var(--brown-p);text-decoration:none}
+.bc-sep{color:rgba(255,255,255,0.2)}
+.ph-tag{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--brown-p);margin-bottom:12px;display:block}
+.ph-h1{font-family:var(--fh);font-size:clamp(44px,6vw,78px);font-weight:800;color:#fff;text-transform:uppercase;line-height:.95;letter-spacing:-1px;margin-bottom:18px}
+.ph-h1 span{color:var(--brown-p)}
+.ph-desc{color:rgba(255,255,255,0.5);font-size:14px;line-height:1.75;font-weight:300}
+.ph-quick-contacts{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.pqc{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:14px 18px;transition:.3s var(--ease);text-decoration:none}
+.pqc:hover{background:rgba(123,79,46,0.2);border-color:rgba(196,154,114,0.35)}
+.pqc-icon{width:40px;height:40px;border-radius:50%;background:rgba(196,154,114,0.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.pqc-label{font-size:10px;color:rgba(255,255,255,0.38);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:2px}
+.pqc-value{font-size:14px;font-weight:600;color:#fff}
+
+/* ── SECTION UTILS ── */
+.section{padding: 50px 0;}
+.si{max-width:1200px;margin:0 auto;padding:0 24px}
+.s-tag{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--brown);margin-bottom:12px;display:block}
+.s-title{font-family:var(--fh);font-size:clamp(32px,4vw,48px);font-weight:800;color:var(--navy);text-transform:uppercase;line-height:1;letter-spacing:-.5px}
+.ub{position:relative;display:inline-block}
+.ub::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:3px;background:var(--brown);border-radius:2px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.visible{opacity:1;transform:none}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}
+
+/* ── QUOTE FORM SECTION ── */
+.quote-section{background:var(--white);padding: 50px 0;}
+.quote-layout{display:grid;grid-template-columns:1fr 1.6fr;gap:60px;align-items:start}
+
+/* Left info panel */
+
+.qi-promise{background:var(--navy);border-radius:8px;padding:28px;margin-bottom:24px}
+.qi-promise h3{font-family:var(--fh);font-size:22px;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:18px;line-height:1}
+.promise-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.promise-item:last-child{margin-bottom:0}
+.pi-dot{width:8px;height:8px;border-radius:50%;background:var(--brown-p);flex-shrink:0;margin-top:5px}
+.pi-text strong{display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:2px}
+.pi-text span{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.5}
+.qi-contact-cards{display:flex;flex-direction:column;gap:12px}
+.qcc{display:flex;align-items:center;gap:14px;background:var(--offwhite);border:1px solid var(--border);border-radius:6px;padding:14px 16px;transition:.3s var(--ease);text-decoration:none}
+.qcc:hover{border-color:var(--brown);background:var(--offwhite-d)}
+.qcc-icon{width:38px;height:38px;background:rgba(123,79,46,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.qcc-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:2px}
+.qcc-val{font-size:14px;font-weight:600;color:var(--navy)}
+
+/* Multi-step form */
+.quote-form-wrap{background:var(--offwhite);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.form-progress{background:var(--navy);padding:20px 28px;display:flex;align-items:center;gap:0}
+.fp-step{display:flex;align-items:center;gap:8px;flex:1}
+.fp-step:last-child{flex:none}
+.fp-num{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-size:14px;font-weight:800;color:rgba(255,255,255,0.35);transition:.3s var(--ease);flex-shrink:0}
+.fp-step.active .fp-num{background:var(--brown);border-color:var(--brown);color:#fff}
+.fp-step.done .fp-num{background:var(--success);border-color:var(--success);color:#fff}
+.fp-label{font-size:11px;font-weight:500;color:rgba(255,255,255,0.3);white-space:nowrap;transition:.3s var(--ease)}
+.fp-step.active .fp-label{color:#fff}
+.fp-step.done .fp-label{color:rgba(255,255,255,0.55)}
+.fp-line{flex:1;height:1px;background:rgba(255,255,255,0.1);margin:0 10px}
+
+.form-body{padding:28px}
+.form-step{display:none}
+.form-step.active{display:block}
+.step-title{font-family:var(--fh);font-size:22px;font-weight:800;color:var(--navy);text-transform:uppercase;margin-bottom:4px}
+.step-sub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.5}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-row.single{grid-template-columns:1fr}
+.form-row.triple{grid-template-columns:1fr 1fr 1fr}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:12px;font-weight:600;color:var(--navy);text-transform:uppercase;letter-spacing:.8px}
+.fg label span{color:var(--brown);margin-left:2px}
+.fi{background:var(--white);border:1.5px solid var(--border);border-radius:4px;padding:11px 14px;font-family:var(--fb);font-size:14px;color:var(--charcoal);transition:.3s var(--ease);outline:none;width:100%}
+.fi::placeholder{color:rgba(136,136,128,0.6)}
+.fi:focus{border-color:var(--brown);background:#fff;box-shadow:0 0 0 3px rgba(123,79,46,0.08)}
+.fi:invalid.touched{border-color:#E05;box-shadow:0 0 0 3px rgba(238,0,85,0.07)}
+select.fi{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888880' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+textarea.fi{resize:vertical;min-height:88px;line-height:1.6}
+
+/* Service type selector */
+.service-selector{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.ss-opt{border:1.5px solid var(--border);border-radius:6px;padding:14px 12px;cursor:pointer;transition:.3s var(--ease);text-align:center;background:var(--white)}
+.ss-opt:hover{border-color:var(--brown);background:rgba(123,79,46,0.04)}
+.ss-opt.selected{border-color:var(--brown);background:rgba(123,79,46,0.08)}
+.ss-opt input{display:none}
+.ss-icon{font-size:24px;margin-bottom:6px;display:block}
+.ss-label{font-family:var(--fh);font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.3px}
+.ss-desc{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+
+/* Cargo type chips */
+.chip-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1.5px solid var(--border);border-radius:20px;padding:6px 14px;cursor:pointer;font-size:12px;font-weight:500;color:var(--muted);background:var(--white);transition:.3s var(--ease)}
+.chip:hover{border-color:var(--brown);color:var(--brown)}
+.chip.selected{border-color:var(--brown);background:rgba(123,79,46,0.1);color:var(--brown);font-weight:600}
+
+/* Form nav buttons */
+.form-nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.btn-back{background:none;border:1.5px solid var(--border);color:var(--muted);padding:11px 24px;border-radius:3px;font-family:var(--fh);font-size:14px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;transition:.3s var(--ease)}
+.btn-back:hover{border-color:var(--charcoal);color:var(--charcoal)}
+.btn-next{background:var(--brown);color:#fff;padding:12px 32px;border:none;border-radius:3px;font-family:var(--fh);font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.3s var(--ease);display:flex;align-items:center;gap:8px}
+.btn-next:hover{background:var(--brown-l);transform:translateY(-1px);box-shadow:0 6px 20px rgba(123,79,46,0.3)}
+.btn-next:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-submit{background:var(--navy);color:#fff;padding:14px 36px;border:none;border-radius:3px;font-family:var(--fh);font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.3s var(--ease);display:flex;align-items:center;gap:10px;width:100%;justify-content:center;margin-top:8px}
+.btn-submit:hover{background:var(--charcoal);transform:translateY(-1px);box-shadow:0 6px 20px rgba(13,27,42,0.25)}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+/* Step summary */
+.step-summary{background:var(--navy);border-radius:6px;padding:16px 18px;margin-bottom:20px}
+.ss-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px}
+.ss-row:last-child{border-bottom:none}
+.ss-key{color:rgba(255,255,255,0.4)}
+.ss-val{color:#fff;font-weight:500;text-align:right;max-width:60%}
+
+/* Success state */
+.form-success{display:none;text-align:center;padding:44px 28px}
+.success-icon{width:64px;height:64px;background:var(--success-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px}
+.success-title{font-family:var(--fh);font-size:28px;font-weight:800;color:var(--navy);text-transform:uppercase;margin-bottom:10px}
+.success-sub{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:24px;max-width:340px;margin-left:auto;margin-right:auto}
+.success-ref{background:var(--offwhite-d);border-radius:6px;padding:12px 20px;font-family:var(--fh);font-size:18px;font-weight:800;color:var(--navy);letter-spacing:2px;margin-bottom:24px;display:inline-block}
+
+/* ── GENERAL ENQUIRY ── */
+.enquiry-section{background:var(--offwhite-d);padding: 50px 0;}
+.enquiry-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:52px}
+.eq-card{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:32px;transition:.3s var(--ease)}
+.eq-card:hover{box-shadow:0 12px 36px rgba(13,27,42,.08);border-color:var(--brown-p)}
+.eq-icon{font-size:36px;margin-bottom:16px;display:block}
+.eq-card h3{font-family:var(--fh);font-size:22px;font-weight:800;color:var(--navy);text-transform:uppercase;margin-bottom:8px}
+.eq-card p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:24px}
+.eq-form-row{margin-bottom:12px}
+.eq-submit{background:var(--charcoal);color:#fff;padding:12px 28px;border:none;border-radius:3px;font-family:var(--fh);font-size:14px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;transition:.3s var(--ease);width:100%;margin-top:6px}
+.eq-submit:hover{background:var(--brown);transform:translateY(-1px)}
+.eq-success{display:none;background:var(--success-bg);border:1px solid rgba(46,125,82,.2);border-radius:4px;padding:12px 16px;font-size:13px;color:var(--success);text-align:center;margin-top:12px;font-weight:500}
+
+/* ── OFFICE / FIND US ── */
+.find-section{background:var(--navy);padding: 50px 0;}
+.find-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start}
+
+.find-left .s-title{color:#fff}
+.find-left p{color:rgba(255,255,255,0.48);font-size:14px;line-height:1.8;margin-top:16px;margin-bottom:36px}
+.office-details{display:flex;flex-direction:column;gap:16px}
+.od{display:flex;align-items:flex-start;gap:16px}
+.od-icon{width:42px;height:42px;border-radius:6px;background:rgba(196,154,114,0.12);border:1px solid rgba(196,154,114,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.od-label{font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:3px}
+.od-value{font-size:14px;font-weight:500;color:#fff;line-height:1.5}
+.od-value a{color:#fff;text-decoration:none}
+.od-value a:hover{color:var(--brown-p)}
+.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.hg-item{background:rgba(255,255,255,0.04);border-radius:4px;padding:8px 12px}
+.hg-day{font-size:11px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px}
+.hg-time{font-size:13px;font-weight:600;color:#fff;margin-top:2px}
+.hg-closed{color:rgba(255,255,255,0.25)}
+
+.find-map{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);height:420px;background:var(--navy-mid);position:relative}
+.find-map iframe{width:100%;height:100%;border:none;opacity:.88}
+.map-label-badge{position:absolute;top:16px;left:16px;background:var(--brown);color:#fff;font-family:var(--fh);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;border-radius:3px;z-index:2}
+
+/* ── AUTH MODAL ── */
+.auth-backdrop { position: fixed; inset: 0; background: rgba(13,27,42,0.93); z-index: 9999; display: none; align-items: center; justify-content: center; }
+.auth-backdrop.open { display: flex; }
+.auth-card { background: var(--white); border-radius: 12px; padding: 44px 40px; max-width: 420px; width: 92%; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.4); position:relative; }
+.auth-logo { width: 56px; height: 56px; background: var(--brown); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: var(--fh); font-weight: 800; font-size: 24px; color: #fff; margin: 0 auto 22px; }
+.auth-title { font-family: var(--fh); font-size: 24px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: -.5px; margin-bottom: 8px; }
+.auth-sub { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 24px; }
+.auth-google-btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 12px 24px; background: var(--white); border: 1.5px solid rgba(123,79,46,0.2); border-radius: 7px; font-family: var(--fb); font-size: 14px; font-weight: 600; color: var(--charcoal); cursor: pointer; transition: .3s var(--ease); margin-bottom: 16px; }
+.auth-google-btn:hover { box-shadow: 0 4px 16px rgba(0,0,0,.12); border-color: rgba(123,79,46,.4); }
+.g-ico { width: 18px; height: 18px; flex-shrink: 0; }
+.auth-divider { display: flex; align-items: center; text-align: center; margin: 16px 0; color: var(--muted); font-size: 12px; }
+.auth-divider::before, .auth-divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border); }
+.auth-divider:not(:empty)::before { margin-right: .5em; }
+.auth-divider:not(:empty)::after { margin-left: .5em; }
+.auth-input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 6px; font-family: var(--fb); font-size: 14px; outline: none; transition: .3s var(--ease); margin-bottom: 12px; }
+.auth-input:focus { border-color: var(--brown); box-shadow: 0 0 0 3px rgba(123,79,46,0.08); }
+.auth-submit-btn { width: 100%; padding: 12px 24px; background: var(--brown); color: #fff; border: none; border-radius: 6px; font-family: var(--fh); font-size: 15px; font-weight: 700; cursor: pointer; transition: .3s var(--ease); text-transform: uppercase; letter-spacing: .5px; }
+.auth-submit-btn:hover { background: var(--brown-l); }
+.auth-toggle { font-size: 12px; color: var(--muted); margin-top: 14px; background: none; border: none; cursor: pointer; text-decoration: underline; font-family: var(--fb); }
+.auth-toggle:hover { color: var(--brown); }
+.auth-err { display: none; font-size: 12px; color: #c0392b; margin-top: 12px; padding: 8px; background: #fdf0f0; border-radius: 5px; }
+.auth-close { position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 24px; color: var(--muted); cursor: pointer; line-height: 1; }
+.auth-close:hover { color: var(--charcoal); }
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float{position:fixed;bottom:90px;right:24px;z-index:200}
+.wa-btn{background:#25D366;color:#fff;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.45);transition:.3s var(--ease);transform:scale(0);opacity:0}
+.wa-btn.visible{transform:scale(1);opacity:1}
+.wa-btn:hover{transform:scale(1.1)!important;box-shadow:0 8px 28px rgba(37,211,102,.5)}
+
+/* ── STICKY CTA ── */
+.sticky-q{position:fixed;bottom:24px;right:24px;z-index:200}
+.sticky-btn{background:var(--brown);color:#fff;padding:13px 22px;border-radius:50px;font-family:var(--fh);font-size:14px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 28px rgba(123,79,46,.45);display:flex;align-items:center;gap:8px;transform:translateY(80px);opacity:0;transition:transform .4s ease,opacity .4s ease}
+.sticky-btn.visible{transform:translateY(0);opacity:1}
+.sticky-btn:hover{background:var(--brown-l)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);padding: 40px 0;}
+.footer-i{max-width:1200px;margin:0 auto;padding:0 24px 48px;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px}
+.fb p{font-size:13px;color:rgba(255,255,255,.38);line-height:1.8;margin:18px 0 24px}
+.social-links{display:flex;gap:10px}
+.sl{width:36px;height:36px;border:1px solid rgba(255,255,255,.14);border-radius:3px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.38);text-decoration:none;font-size:14px;transition:.3s var(--ease)}
+.sl:hover{border-color:var(--brown);color:var(--brown-p);background:rgba(123,79,46,.15)}
+.fc h4{font-family:var(--fh);font-size:14px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.07)}
+.fl{list-style:none}
+.fl li{margin-bottom:10px}
+.fl a{font-size:13px;color:rgba(255,255,255,.38);text-decoration:none;transition:.3s var(--ease)}
+.fl a:hover{color:var(--brown-p);padding-left:4px}
+.fci{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;font-size:13px;color:rgba(255,255,255,.38);line-height:1.5}
+.fci-icon{color:var(--brown-p);flex-shrink:0;font-size:14px;margin-top:1px}
+.nl-form{display:flex;margin-top:16px}
+.nl-inp{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-right:none;border-radius:3px 0 0 3px;padding:10px 14px;color:#fff;font-family:var(--fb);font-size:13px;outline:none}
+.nl-inp::placeholder{color:rgba(255,255,255,.22)}
+.nl-btn{background:var(--brown);border:none;border-radius:0 3px 3px 0;padding:10px 16px;color:#fff;cursor:pointer;font-size:16px;transition:.3s var(--ease)}
+.nl-btn:hover{background:var(--brown-l)}
+.footer-b{border-top:1px solid rgba(255,255,255,.06);padding:20px 24px;max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.22);flex-wrap:wrap;gap:8px}
+.footer-b a{color:var(--brown-p);text-decoration:none}
+
+/* ── MOBILE NAVBAR ── */
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 101;
+}
+.mobile-menu-toggle span {
+  width: 100%;
+  height: 2.5px;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: .3s ease;
+}
+.mobile-menu-toggle.active span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+.mobile-menu-toggle.active span:nth-child(2) { opacity: 0; }
+.mobile-menu-toggle.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .mobile-menu-toggle { display: flex; }
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    margin: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(13,27,42,0.1);
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    align-items: flex-start;
+    z-index: 100;
+  }
+  .nav-links.active { max-height: 400px; padding: 16px 24px 24px; border-bottom: 3px solid var(--brown); }
+  .nav-links li { width: 100%; border-bottom: 1px solid var(--border); }
+  .nav-links li:last-child { border-bottom: none; margin-top: 10px; }
+  .nav-links a { display: block; padding: 14px 0; font-size: 16px; width: 100%; }
+  .btn-cta { display: inline-block !important; width: auto !important; margin-top: 10px; }
+  .ph-i{grid-template-columns:1fr}
+  .quote-layout{grid-template-columns:1fr}
+  .enquiry-grid{grid-template-columns:1fr}
+  .find-grid{grid-template-columns:1fr}
+  .find-map{height:300px}
+  .footer-i{grid-template-columns:1fr 1fr}
+  
+  .service-selector{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .form-row{grid-template-columns:1fr}
+  .form-row.triple{grid-template-columns:1fr 1fr}
+  .footer-i{grid-template-columns:1fr}
+  .service-selector{grid-template-columns:1fr}
+  .fp-label{display:none}
+  .hours-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-i">
+    <a href="index.html" class="logo">
+      <div class="lm">IMEVO</div>
+      <div>
+        <div class="logo-name">IMEVO Limited</div>
+        <div class="logo-sub">Transport &amp; Logistics</div>
+      </div>
+        </a>
+    <button class="mobile-menu-toggle" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contacts.html" class="active">Contacts</a></li>
+      <li id="navArea"><a href="contacts.html#quote" class="btn-cta bcta">Request a Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="ph-bg"></div>
+  <div class="ph-lines"></div>
+  <div class="ph-i">
+    <div>
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="bc-sep">›</span>
+        <span>Contact</span>
+      </div>
+      <span class="ph-tag">Get in Touch</span>
+      <h1 class="ph-h1">Let's Get<br/>Your Cargo<br/><span>Moving</span></h1>
+      <p class="ph-desc">Fill in the quote form and we'll respond within 2 hours during business hours. Prefer to talk? Call us directly — a real person always answers.</p>
+    </div>
+    <div class="ph-quick-contacts">
+      <a href="tel:+254700000000" class="pqc">
+        <div class="pqc-icon">📞</div>
+        <div>
+          <div class="pqc-label">Call us directly</div>
+          <div class="pqc-value">+254 700 000 000</div>
+        </div>
+      </a>
+      <a href="https://wa.me/254700000000" class="pqc" target="_blank">
+        <div class="pqc-icon">💬</div>
+        <div>
+          <div class="pqc-label">WhatsApp</div>
+          <div class="pqc-value">+254 700 000 000</div>
+        </div>
+      </a>
+      <a href="mailto:info@imevolimited.co.ke" class="pqc">
+        <div class="pqc-icon">✉️</div>
+        <div>
+          <div class="pqc-label">Email us</div>
+          <div class="pqc-value">info@imevolimited.co.ke</div>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="ph-diag"></div>
+</div>
+
+<!-- QUOTE FORM -->
+<section class="quote-section" id="quote">
+  <div class="si">
+    <div class="quote-layout">
+
+      <!-- Left: Why / Contact info -->
+      <div class="reveal">
+        <span class="s-tag">Request a Quote</span>
+        <h2 class="s-title" style="margin-bottom:24px">We'll Call<br/>You <span class="ub">Back</span></h2>
+        <div class="qi-promise">
+          <h3>Our Promise to You</h3>
+          <div class="promise-item">
+            <div class="pi-dot"></div>
+            <div class="pi-text">
+              <strong>Response within 2 hours</strong>
+              <span>During business hours, Mon–Sat 07:00–18:00</span>
+            </div>
+          </div>
+          <div class="promise-item">
+            <div class="pi-dot"></div>
+            <div class="pi-text">
+              <strong>No obligation</strong>
+              <span>A quote is just a quote — no pressure, no hidden fees</span>
+            </div>
+          </div>
+          <div class="promise-item">
+            <div class="pi-dot"></div>
+            <div class="pi-text">
+              <strong>Fixed pricing</strong>
+              <span>The price we quote is the price you pay</span>
+            </div>
+          </div>
+          <div class="promise-item">
+            <div class="pi-dot"></div>
+            <div class="pi-text">
+              <strong>Your data is safe</strong>
+              <span>We never share your details with third parties</span>
+            </div>
+          </div>
+        </div>
+        <div class="qi-contact-cards">
+          <a href="tel:+254700000000" class="qcc">
+            <div class="qcc-icon">📞</div>
+            <div>
+              <div class="qcc-label">Phone</div>
+              <div class="qcc-val">+254 700 000 000</div>
+            </div>
+          </a>
+          <a href="https://wa.me/254700000000" class="qcc" target="_blank">
+            <div class="qcc-icon">💬</div>
+            <div>
+              <div class="qcc-label">WhatsApp</div>
+              <div class="qcc-val">Chat with us now</div>
+            </div>
+          </a>
+          <a href="mailto:info@imevolimited.co.ke" class="qcc">
+            <div class="qcc-icon">✉️</div>
+            <div>
+              <div class="qcc-label">Email</div>
+              <div class="qcc-val">info@imevolimited.co.ke</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Multi-step form -->
+      <div class="reveal rd1">
+        <div class="quote-form-wrap" id="quoteFormWrap">
+
+          <!-- Progress bar -->
+          <div class="form-progress" id="formProgress">
+            <div class="fp-step active" id="fp1">
+              <div class="fp-num">1</div>
+              <div class="fp-label">Service</div>
+            </div>
+            <div class="fp-line"></div>
+            <div class="fp-step" id="fp2">
+              <div class="fp-num">2</div>
+              <div class="fp-label">Shipment</div>
+            </div>
+            <div class="fp-line"></div>
+            <div class="fp-step" id="fp3">
+              <div class="fp-num">3</div>
+              <div class="fp-label">Your Details</div>
+            </div>
+            <div class="fp-line"></div>
+            <div class="fp-step" id="fp4">
+              <div class="fp-num">4</div>
+              <div class="fp-label">Confirm</div>
+            </div>
+          </div>
+
+          <div class="form-body">
+
+            <!-- STEP 1: Service type -->
+            <div class="form-step active" id="step1">
+              <div class="step-title">What do you need?</div>
+              <div class="step-sub">Select the service that best describes your requirement</div>
+              <div class="service-selector">
+                <label class="ss-opt" onclick="selectService(this,'Road Freight')">
+                  <input type="radio" name="service" value="Road Freight"/>
+                  <span class="ss-icon">🚛</span>
+                  <div class="ss-label">Road Freight</div>
+                  <div class="ss-desc">Full or part loads, any distance</div>
+                </label>
+                <label class="ss-opt" onclick="selectService(this,'Last-Mile Delivery')">
+                  <input type="radio" name="service" value="Last-Mile Delivery"/>
+                  <span class="ss-icon">📦</span>
+                  <div class="ss-label">Last Mile</div>
+                  <div class="ss-desc">Urban & peri-urban delivery</div>
+                </label>
+                <label class="ss-opt" onclick="selectService(this,'Cross-Border')">
+                  <input type="radio" name="service" value="Cross-Border"/>
+                  <span class="ss-icon">🌍</span>
+                  <div class="ss-label">Cross-Border</div>
+                  <div class="ss-desc">Uganda, Tanzania, Rwanda</div>
+                </label>
+                <label class="ss-opt" onclick="selectService(this,'Waste Paper Collection')">
+                  <input type="radio" name="service" value="Waste Paper Collection"/>
+                  <span class="ss-icon">♻️</span>
+                  <div class="ss-label">Waste Paper</div>
+                  <div class="ss-desc">Collection & recycling</div>
+                </label>
+
+                <label class="ss-opt" onclick="selectService(this,'Not Sure')">
+                  <input type="radio" name="service" value="Not Sure"/>
+                  <span class="ss-icon">💬</span>
+                  <div class="ss-label">Not Sure</div>
+                  <div class="ss-desc">Let's talk it through</div>
+                </label>
+              </div>
+              <div class="form-nav">
+                <div></div>
+                <button class="btn-next" onclick="nextStep(2)" id="next1" disabled>
+                  Next: Shipment Details →
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2: Shipment details -->
+            <div class="form-step" id="step2">
+              <div class="step-title">Shipment Details</div>
+              <div class="step-sub">Tell us about the cargo and route</div>
+              <div class="form-row">
+                <div class="fg" style="position:relative;">
+                  <label>From (Origin) <span>*</span></label>
+                  <input class="fi" id="f-origin" type="text" placeholder="e.g. Nairobi, Industrial Area" required style="padding-right:70px;"/>
+                  <button type="button" onclick="pinLocationContacts()" style="position:absolute; right:6px; bottom:6px; background:var(--brown); color:#fff; border:none; padding:6px 10px; border-radius:3px; font-size:11px; font-weight:bold; cursor:pointer; transition:.3s ease;" title="Pin my location"><i class="fa-solid fa-location-dot"></i> Pin</button>
+                </div>
+                <div class="fg" id="fg-destination">
+                  <label>To (Destination) <span>*</span></label>
+                  <input class="fi" id="f-dest" type="text" placeholder="e.g. Mombasa, Kilindini" required/>
+                </div>
+              </div>
+
+              <!-- Waste Paper Fields (Hidden by default) -->
+              <div id="wp-custom-fields" style="display:none; background:rgba(123,79,46,0.05); padding:14px; border:1px solid rgba(123,79,46,0.15); border-radius:6px; margin-bottom:14px;">
+                <div class="form-row">
+                  <div class="fg">
+                    <label>Paper Type <span>*</span></label>
+                    <select class="fi" id="f-wp-type">
+                       <option value="">Select Paper Type</option>
+                       <option value="White paper">White paper</option>
+                       <option value="Brown paper">Brown paper</option>
+                       <option value="Magazines/ Newspaper">Magazines/ Newspaper</option>
+                    </select>
+                  </div>
+                  <div class="fg">
+                    <label>Upload Image (Optional)</label>
+                    <input type="file" id="f-wp-image" class="fi" accept="image/*" style="padding:10px; background:#fff; cursor:pointer;" />
+                  </div>
+                </div>
+              </div>
+              <div class="form-row triple">
+                <div class="fg">
+                  <label>Est. Weight</label>
+                  <select class="fi" id="f-weight">
+                    <option value="">Select weight</option>
+                    <option>Under 100 kg</option>
+                    <option>100 – 500 kg</option>
+                    <option>500 kg – 1 tonne</option>
+                    <option>1 – 5 tonnes</option>
+                    <option>5 – 15 tonnes</option>
+                    <option>15 – 30 tonnes</option>
+                    <option>30+ tonnes</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Frequency</label>
+                  <select class="fi" id="f-freq">
+                    <option value="">Select</option>
+                    <option>One-off</option>
+                    <option>Weekly</option>
+                    <option>Bi-weekly</option>
+                    <option>Monthly</option>
+                    <option>Ad hoc</option>
+                  </select>
+                </div>
+                <div class="fg">
+                  <label>Preferred Date</label>
+                  <input class="fi" id="f-date" type="date"/>
+                </div>
+              </div>
+              <div class="fg" style="margin-bottom:14px" id="fg-cargo">
+                <label>Cargo Type</label>
+                <div class="chip-group" id="cargoChips">
+                  <span class="chip" onclick="toggleChip(this)">General goods</span>
+                  <span class="chip" onclick="toggleChip(this)">FMCG / Retail</span>
+                  <span class="chip" onclick="toggleChip(this)">Construction materials</span>
+                  <span class="chip" onclick="toggleChip(this)">Machinery & equipment</span>
+                  <span class="chip" onclick="toggleChip(this)">Electronics</span>
+                  <span class="chip" onclick="toggleChip(this)">Agricultural produce</span>
+                  <span class="chip" onclick="toggleChip(this)">Waste paper</span>
+                  <span class="chip" onclick="toggleChip(this)">Other</span>
+                </div>
+              </div>
+              <div class="fg">
+                <label>Additional notes</label>
+                <textarea class="fi" id="f-notes" placeholder="Any special requirements, fragile items, temperature sensitivity, access restrictions…"></textarea>
+              </div>
+              <div class="form-nav">
+                <button class="btn-back" onclick="goStep(1)">← Back</button>
+                <button class="btn-next" onclick="nextStep(3)">Next: Your Details →</button>
+              </div>
+            </div>
+
+            <!-- STEP 3: Contact details -->
+            <div class="form-step" id="step3">
+              <div class="step-title">Your Details</div>
+              <div class="step-sub">How should we reach you with the quote?</div>
+              <div class="form-row">
+                <div class="fg">
+                  <label>Full Name <span>*</span></label>
+                  <input class="fi" id="f-name" type="text" placeholder="Your full name" required/>
+                </div>
+                <div class="fg">
+                  <label>Company Name</label>
+                  <input class="fi" id="f-company" type="text" placeholder="Your business name"/>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="fg">
+                  <label>Phone Number <span>*</span></label>
+                  <input class="fi" id="f-phone" type="tel" placeholder="+254 7XX XXX XXX" required/>
+                </div>
+                <div class="fg">
+                  <label>Email Address</label>
+                  <input class="fi" id="f-email" type="email" placeholder="your@email.com"/>
+                </div>
+              </div>
+              <div class="form-row single">
+                <div class="fg">
+                  <label>Preferred Contact Method</label>
+                  <select class="fi" id="f-contact-pref">
+                    <option value="Phone call">Phone call</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Email">Email</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row single">
+                <div class="fg">
+                  <label>How did you hear about us?</label>
+                  <select class="fi" id="f-source">
+                    <option value="">Select (optional)</option>
+                    <option>Google search</option>
+                    <option>Referral from a client</option>
+                    <option>Social media</option>
+                    <option>WhatsApp</option>
+                    <option>Saw our trucks</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-nav">
+                <button class="btn-back" onclick="goStep(2)">← Back</button>
+                <button class="btn-next" onclick="nextStep(4)">Review Quote →</button>
+              </div>
+            </div>
+
+            <!-- STEP 4: Summary + submit -->
+            <div class="form-step" id="step4">
+              <div class="step-title">Review &amp; Submit</div>
+              <div class="step-sub">Confirm your details before we get back to you</div>
+              <div class="step-summary" id="summaryBox"></div>
+              <div class="fg" style="margin-bottom:12px">
+                <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;cursor:pointer">
+                  <input type="checkbox" id="f-consent" style="margin-top:2px;flex-shrink:0;accent-color:var(--brown)"/>
+                  <span style="color:var(--muted);line-height:1.5">I agree to be contacted by IMEVO Limited regarding this quote request. My details will not be shared with third parties.</span>
+                </label>
+              </div>
+              <button class="btn-submit" id="submitBtn" onclick="submitQuote()" disabled>
+                <span id="submitBtnText">📤 Submit Quote Request</span>
+              </button>
+              <div class="form-nav" style="border:none;padding-top:12px;margin-top:0">
+                <button class="btn-back" onclick="goStep(3)">← Edit Details</button>
+                <div></div>
+              </div>
+            </div>
+
+          </div><!-- /form-body -->
+
+          <!-- Success state -->
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon">✅</div>
+            <div class="success-title">Quote Request Sent!</div>
+            <p class="success-sub">Thank you. A member of our team will contact you within 2 hours during business hours (Mon–Sat, 07:00–18:00).</p>
+            <div class="success-ref" id="refNum">REF: IMEVO-000000</div>
+            <a href="tel:+254700000000" style="display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;padding:12px 28px;border-radius:3px;text-decoration:none;font-family:var(--fh);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.8px">
+              📞 Call Now Instead
+            </a>
+          </div>
+
+        </div><!-- /quote-form-wrap -->
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GENERAL ENQUIRY -->
+<section class="enquiry-section" id="enquiry">
+  <div class="si">
+    <div style="text-align:center">
+      <span class="s-tag">Other Enquiries</span>
+      <h2 class="s-title">Not Looking for a Quote?<br/>We're Still <span class="ub">Here</span></h2>
+    </div>
+    <div class="enquiry-grid">
+
+      <!-- Partnership / B2B -->
+      <div class="eq-card reveal">
+        <span class="eq-icon">🤝</span>
+        <h3>Partnership &amp; B2B</h3>
+        <p>Looking to establish a regular freight account, become a logistics partner, or discuss a volume contract? Send us a message and our accounts team will respond within 24 hours.</p>
+        <form onsubmit="submitEnquiry(event,'partnership')">
+          <div class="eq-form-row"><input class="fi" type="text" placeholder="Your name" required/></div>
+          <div class="eq-form-row"><input class="fi" type="text" placeholder="Company name" required/></div>
+          <div class="eq-form-row"><input class="fi" type="tel" placeholder="Phone number" required/></div>
+          <div class="eq-form-row"><textarea class="fi" rows="3" placeholder="Describe what you're looking for…"></textarea></div>
+          <button type="submit" class="eq-submit">Send Partnership Enquiry →</button>
+          <div class="eq-success" id="success-partnership">✅ Message received — we'll be in touch within 24 hours.</div>
+        </form>
+      </div>
+
+      <!-- General / Support -->
+      <div class="eq-card reveal rd1">
+        <span class="eq-icon">💬</span>
+        <h3>General &amp; Support</h3>
+        <p>Have a question about an existing shipment, need a delivery update, or just want to know more about how we work? We're easy to reach.</p>
+        <form onsubmit="submitEnquiry(event,'support')">
+          <div class="eq-form-row"><input class="fi" type="text" placeholder="Your name" required/></div>
+          <div class="eq-form-row"><input class="fi" type="tel" placeholder="Phone number" required/></div>
+          <div class="eq-form-row">
+            <select class="fi">
+              <option value="">Type of enquiry</option>
+              <option>Track a shipment</option>
+              <option>Invoice / billing query</option>
+              <option>Complaint or feedback</option>
+              <option>Media enquiry</option>
+              <option>Job application</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="eq-form-row"><textarea class="fi" rows="3" placeholder="Your message…"></textarea></div>
+          <button type="submit" class="eq-submit">Send Message →</button>
+          <div class="eq-success" id="success-support">✅ Message received — we'll respond as soon as possible.</div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FIND US -->
+<section class="find-section" id="location">
+  <div class="si">
+    <div class="find-grid">
+      <div class="reveal">
+        <span class="s-tag" style="color:var(--brown-p)">Our Location</span>
+        <h2 class="s-title">Find <span class="ub" style="color:#fff">Our Office</span></h2>
+        <p>Our head office and main depot is based in Nairobi. Walk-ins are welcome during business hours — no appointment needed for a quote discussion.</p>
+        <div class="office-details">
+          <div class="od">
+            <div class="od-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <div class="od-label">Address</div>
+              <div class="od-value">Industrial Area, Nairobi<br/>P.O Box 00100, Kenya</div>
+            </div>
+          </div>
+          <div class="od">
+            <div class="od-icon">📞</div>
+            <div>
+              <div class="od-label">Phone</div>
+              <div class="od-value"><a href="tel:+254700000000">+254 700 000 000</a></div>
+            </div>
+          </div>
+          <div class="od">
+            <div class="od-icon">✉️</div>
+            <div>
+              <div class="od-label">Email</div>
+              <div class="od-value"><a href="mailto:info@imevolimited.co.ke">info@imevolimited.co.ke</a></div>
+            </div>
+          </div>
+          <div class="od">
+            <div class="od-icon">⏰</div>
+            <div>
+              <div class="od-label">Opening Hours</div>
+              <div class="hours-grid">
+                <div class="hg-item"><div class="hg-day">Mon – Fri</div><div class="hg-time">07:00 – 18:00</div></div>
+                <div class="hg-item"><div class="hg-day">Saturday</div><div class="hg-time">08:00 – 14:00</div></div>
+                <div class="hg-item"><div class="hg-day">Sunday</div><div class="hg-time hg-closed">Closed</div></div>
+                <div class="hg-item"><div class="hg-day">Public Holidays</div><div class="hg-time hg-closed">Closed</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal rd1">
+        <div class="find-map">
+          <div class="map-label-badge"><i class="fa-solid fa-location-dot"></i> IMEVO Limited HQ</div>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.819!2d36.8467!3d-1.3031!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f11655c311541%3A0x71d5c26a5f6e4f35!2sIndustrial%20Area%2C%20Nairobi!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske"
+            allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-i">
+    <div class="fb">
+      <a href="index.html" class="logo">
+        <div class="lm">IMEVO</div>
+        <div>
+          <div class="logo-name" style="color:#fff">IMEVO Limited</div>
+          <div class="logo-sub">Transport &amp; Logistics</div>
+        </div>
+      </a>
+      <p>Kenya's dependable partner for road freight, supply chain management, and responsible waste paper collection.</p>
+      <div class="social-links">
+        <a href="#" class="sl">f</a>
+        <a href="#" class="sl">𝕏</a>
+        <a href="#" class="sl">in</a>
+        <a href="#" class="sl">📱</a>
+      </div>
+    </div>
+    <div class="fc">
+      <h4>Navigation</h4>
+      <ul class="fl">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+        <li><a href="contacts.html#quote">Request a Quote</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Get in Touch</h4>
+      <div class="fci"><span class="fci-icon"><i class="fa-solid fa-location-dot"></i></span><span>Industrial Area, Nairobi</span></div>
+      <div class="fci"><span class="fci-icon">📞</span><span>+254 700 000 000</span></div>
+      <div class="fci"><span class="fci-icon">✉️</span><span>info@imevolimited.co.ke</span></div>
+      <div class="fci"><span class="fci-icon">⏰</span><span>Mon–Sat: 07:00–18:00</span></div>
+    </div>
+    <div class="fc">
+      <h4>Stay Updated</h4>
+      <p style="font-size:13px;color:rgba(255,255,255,0.38);margin-bottom:4px">Route updates and company news.</p>
+      <div class="nl-form">
+        <input type="email" class="nl-inp" placeholder="Your email"/>
+        <button class="nl-btn">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-b">
+    <span>�&copy; <script>document.write(new Date().getFullYear())</script> IMEVO Limited. All rights reserved.</span>
+    <span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<div class="wa-float">
+  <a href="https://wa.me/254700000000" class="wa-btn" id="waBtn" target="_blank" title="Chat on WhatsApp">💬</a>
+</div>
+
+<!-- STICKY CTA -->
+<div class="sticky-q">
+  <a href="#quote" class="sticky-btn" id="stickyBtn">📋 Get a Quote</a>
+</div>
+
+<!-- ══ AUTH MODAL ══ -->
+<div class="auth-backdrop" id="authModal">
+  <div class="auth-card">
+    <button class="auth-close" id="authCloseBtn">&times;</button>
+    <div class="auth-logo">IMEVO</div>
+    <div class="auth-title" id="authModeTitle">Sign In</div>
+    <p class="auth-sub" id="authModeDesc">Log in to safely submit and track your quotes.</p>
+    
+    <button class="auth-google-btn" id="authGoogleBtn">
+      <svg class="g-ico" viewBox="0 0 48 48">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      Continue with Google
+    </button>
+
+    <div class="auth-divider">or</div>
+
+    <form id="authEmailForm" onsubmit="event.preventDefault();">
+      <input type="email" id="authEmail" class="auth-input" placeholder="Email Address" required />
+      <input type="password" id="authPass" class="auth-input" placeholder="Password" required minlength="6" />
+      <button type="submit" class="auth-submit-btn" id="authSubmitBtn">Sign In via Email</button>
+    </form>
+    
+    <button class="auth-toggle" id="authToggleModeBtn">Don't have an account? Sign up</button>
+    <p class="auth-err" id="authErr"></p>
+  </div>
+</div>
+
+<script type="module">
+/* ══════════════════════════════════════════════
+   FIREBASE — save leads to Firestore
+   ══════════════════════════════════════════════ */
+import('./firebase-config.js').then(() => {
+  setupAuthLogic();
+}).catch(err => console.warn('Local Firebase blocked by CORS.'));
+
+let currentUser = null;
+let pendingSubmit = false;
+
+function setupAuthLogic() {
+  if(!window._auth) return;
+  const auth = window._auth;
+  
+  window._onAuthStateChanged(auth, user => {
+    currentUser = user;
+    const area = document.getElementById('navArea');
+    if(area) {
+      if(user) {
+        const ini = (user.displayName || user.email || 'U').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+        area.innerHTML = `<div style="display:flex;align-items:center;gap:8px">
+          ${user.photoURL ? `<img src="${user.photoURL}" style="width:32px;height:32px;border-radius:50%;border:2px solid #C49A72;object-fit:cover" alt=""/>` : `<div style="width:32px;height:32px;border-radius:50%;background:#7B4F2E;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:#fff">${ini}</div>`}
+          <span style="font-size:13px;font-weight:500;color:#1C1C1E;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${user.displayName || user.email}</span>
+          <button id="soBtn" style="font-size:12px;color:#888880;cursor:pointer;text-decoration:underline;background:none;border:none;padding:0;font-family:'DM Sans',sans-serif">Sign Out</button>
+        </div>`;
+        document.getElementById('soBtn')?.addEventListener('click', () => window._signOut(auth));
+        
+        // Resume submission if we were waiting for Auth
+        if (pendingSubmit) {
+          document.getElementById('authModal').classList.remove('open');
+          pendingSubmit = false;
+          window.submitQuote();
+        }
+      } else {
+        area.innerHTML = `<a href="contacts.html#quote" class="btn-cta bcta">Request a Quote</a>`;
+      }
+    }
+  });
+
+  let isSignUp = false;
+  document.getElementById('authToggleModeBtn').addEventListener('click', () => {
+    isSignUp = !isSignUp;
+    document.getElementById('authModeTitle').textContent = isSignUp ? 'Sign Up' : 'Sign In';
+    document.getElementById('authModeDesc').textContent = isSignUp ? 'Create an account to submit and track your quotes.' : 'Log in to safely submit and track your quotes.';
+    document.getElementById('authSubmitBtn').textContent = isSignUp ? 'Sign Up via Email' : 'Sign In via Email';
+    document.getElementById('authToggleModeBtn').textContent = isSignUp ? 'Already have an account? Sign in' : "Don't have an account? Sign up";
+    document.getElementById('authErr').style.display = 'none';
+  });
+
+  document.getElementById('authCloseBtn').addEventListener('click', () => {
+    document.getElementById('authModal').classList.remove('open');
+    pendingSubmit = false;
+    document.getElementById('submitBtnText').textContent = '📤 Submit Quote Request';
+    document.getElementById('submitBtn').disabled = false;
+  });
+
+  document.getElementById('authGoogleBtn').addEventListener('click', async () => {
+    const btn = document.getElementById('authGoogleBtn');
+    btn.textContent = 'Please wait...';
+    btn.disabled = true;
+    document.getElementById('authErr').style.display = 'none';
+    try {
+      await window._signInWithPopup(auth, window._googleProv);
+    } catch (e) {
+      const el = document.getElementById('authErr');
+      el.textContent = 'Sign-in failed. Please try again.';
+      el.style.display = 'block';
+    }
+    btn.innerHTML = `<svg class="g-ico" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google`;
+    btn.disabled = false;
+  });
+
+  document.getElementById('authEmailForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('authEmail').value;
+    const pass = document.getElementById('authPass').value;
+    const btn = document.getElementById('authSubmitBtn');
+    const ogText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'Please wait...';
+    document.getElementById('authErr').style.display = 'none';
+
+    try {
+      if (isSignUp) {
+        await window._createUserWithEmailAndPassword(auth, email, pass);
+      } else {
+        await window._signInWithEmailAndPassword(auth, email, pass);
+      }
+    } catch (err) {
+      const el = document.getElementById('authErr');
+      if (err.code === 'auth/email-already-in-use') el.textContent = 'Email already in use. Try signing in.';
+      else if (err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') el.textContent = 'Invalid email or password.';
+      else if (err.code === 'auth/weak-password') el.textContent = 'Password should be at least 6 characters.';
+      else el.textContent = 'Authentication failed. Please try again.';
+      el.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = ogText;
+    }
+  });
+}
+
+/* ══════════════════════════════════════════════
+   MULTI-STEP FORM STATE
+   ══════════════════════════════════════════════ */
+window._formData = {
+  service: '', origin: '', destination: '', weight: '',
+  frequency: '', date: '', cargoTypes: [], notes: '',
+  name: '', company: '', phone: '', email: '',
+  contactPref: 'Phone call', source: ''
+};
+
+let currentStep = 1;
+
+window.selectService = function(el, val) {
+  document.querySelectorAll('.ss-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  window._formData.service = val;
+  document.getElementById('next1').disabled = false;
+  
+  const wpFields = document.getElementById('wp-custom-fields');
+  const fgDest = document.getElementById('fg-destination');
+  const fgCargo = document.getElementById('fg-cargo');
+  if (wpFields) {
+    const isWp = (val === 'Waste Paper Collection');
+    wpFields.style.display = isWp ? 'block' : 'none';
+    if(fgDest) fgDest.style.display = isWp ? 'none' : 'block';
+    if(fgCargo) fgCargo.style.display = isWp ? 'none' : 'block';
+    
+    const destInput = document.getElementById('f-dest');
+    if(destInput) {
+      if(isWp) destInput.removeAttribute('required');
+      else destInput.setAttribute('required', 'required');
+    }
+  }
+};
+
+window.pinLocationContacts = function() {
+  if (navigator.geolocation) {
+    const btn = document.querySelector('button[onclick="pinLocationContacts()"]');
+    const oldText = btn.textContent;
+    btn.textContent = '⏳...';
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const originInput = document.getElementById('f-origin');
+        originInput.value = `📍 ${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)} ` + (originInput.value.replace(/📍[-\d.,\s]+/g,'') || '');
+        btn.textContent = '✅ Pinned';
+        setTimeout(() => btn.textContent = oldText, 2000);
+      },
+      (err) => { alert("Could not fetch location."); btn.textContent = oldText; }
+    );
+  } else {
+    alert("Geolocation is not supported by your browser.");
+  }
+};
+
+window.toggleChip = function(el) {
+  el.classList.toggle('selected');
+  const chips = [...document.querySelectorAll('.chip.selected')].map(c => c.textContent);
+  window._formData.cargoTypes = chips;
+};
+
+window.goStep = function(n) {
+  document.getElementById('step' + currentStep).classList.remove('active');
+  document.getElementById('fp' + currentStep).classList.remove('active');
+  if (currentStep < n) document.getElementById('fp' + currentStep).classList.add('done');
+  currentStep = n;
+  document.getElementById('step' + n).classList.add('active');
+  document.getElementById('fp' + n).classList.add('active');
+  document.getElementById('quoteFormWrap').scrollIntoView({behavior:'smooth', block:'nearest'});
+};
+
+window.nextStep = function(n) {
+  // Collect current step data
+  if (currentStep === 2) {
+    const origin = document.getElementById('f-origin').value.trim();
+    const dest   = document.getElementById('f-dest').value.trim();
+    const isWp = (window._formData.service === 'Waste Paper Collection');
+    
+    if (!origin || (!isWp && !dest)) {
+      alert(isWp ? 'Please fill in origin.' : 'Please fill in both origin and destination.');
+      return;
+    }
+    window._formData.origin      = origin;
+    window._formData.destination = dest;
+    window._formData.weight      = document.getElementById('f-weight').value;
+    window._formData.frequency   = document.getElementById('f-freq').value;
+    window._formData.date        = document.getElementById('f-date').value;
+    window._formData.notes       = document.getElementById('f-notes').value;
+
+    if (window._formData.service === 'Waste Paper Collection') {
+      window._formData.wpType = document.getElementById('f-wp-type').value;
+      const fileInput = document.getElementById('f-wp-image');
+      if (fileInput.files.length > 0) {
+        window._formData.wpImageName = fileInput.files[0].name;
+      }
+    }
+  }
+  if (currentStep === 3) {
+    const name  = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    if (!name || !phone) {
+      alert('Please provide your name and phone number.');
+      return;
+    }
+    window._formData.name        = name;
+    window._formData.company     = document.getElementById('f-company').value;
+    window._formData.phone       = phone;
+    window._formData.email       = document.getElementById('f-email').value;
+    window._formData.contactPref = document.getElementById('f-contact-pref').value;
+    window._formData.source      = document.getElementById('f-source').value;
+    buildSummary();
+  }
+  goStep(n);
+};
+
+function buildSummary() {
+  const fd = window._formData;
+  const rows = [
+    ['Service',     fd.service],
+    ['Route',       fd.origin + ' → ' + fd.destination],
+    ...(fd.service === 'Waste Paper Collection' ? [['Paper Type', fd.wpType || 'Not specified']] : []),
+    ...(fd.service === 'Waste Paper Collection' && fd.wpImageName ? [['Attached Image', fd.wpImageName]] : []),
+    ['Weight',      fd.weight || 'Not specified'],
+    ['Cargo',       fd.cargoTypes.length ? fd.cargoTypes.join(', ') : 'Not specified'],
+    ['Frequency',   fd.frequency || 'Not specified'],
+    ['Name',        fd.name],
+    ['Phone',       fd.phone],
+    ['Contact via', fd.contactPref],
+  ];
+  document.getElementById('summaryBox').innerHTML = rows.map(([k,v]) =>
+    `<div class="ss-row"><span class="ss-key">${k}</span><span class="ss-val">${v}</span></div>`
+  ).join('');
+
+  // Enable submit when consent is checked
+  document.getElementById('f-consent').addEventListener('change', function() {
+    document.getElementById('submitBtn').disabled = !this.checked;
+  });
+}
+
+window.submitQuote = async function() {
+  const btn  = document.getElementById('submitBtn');
+  const btxt = document.getElementById('submitBtnText');
+  
+  // -- AUTH GATE CHECK --
+  if (!currentUser && window._auth) {
+    pendingSubmit = true;
+    document.getElementById('authModal').classList.add('open');
+    return;
+  }
+  // -- END AUTH GATE --
+
+  btn.disabled = true;
+  btxt.textContent = '⏳ Submitting…';
+
+  const fd = window._formData;
+  const ref = 'IMEVO-' + Date.now().toString().slice(-6);
+
+  try {
+    if (window._addDoc && window._db && window._collection) {
+      await window._addDoc(window._collection(window._db, 'quote_requests'), {
+        ref,
+        service:      fd.service,
+        origin:       fd.origin,
+        destination:  fd.destination,
+        weight:       fd.weight,
+        cargoTypes:   fd.cargoTypes,
+        wpType:       fd.wpType || null,
+        wpImageName:  fd.wpImageName || null,
+        frequency:    fd.frequency,
+        preferredDate: fd.date,
+        notes:        fd.notes,
+        clientName:   fd.name,
+        company:      fd.company,
+        phone:        fd.phone,
+        email:        fd.email,
+        contactPref:  fd.contactPref,
+        source:       fd.source,
+        status:       'new',
+        submittedAt:  window._serverTimestamp()
+      });
+    } else {
+      console.warn('Firebase dummy mode triggered due to CORS / load failure.');
+    }
+    // Show success
+    document.getElementById('quoteFormWrap').querySelector('.form-body').style.display = 'none';
+    document.getElementById('quoteFormWrap').querySelector('.form-progress').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    document.getElementById('refNum').textContent = 'REF: ' + ref;
+  } catch(err) {
+    console.error('Firebase error:', err);
+    btxt.textContent = '❌ Error — please call us directly';
+    btn.disabled = false;
+  }
+};
+
+/* ══════════════════════════════════════════════
+   GENERAL ENQUIRY FORMS
+   ══════════════════════════════════════════════ */
+window.submitEnquiry = async function(e, type) {
+  e.preventDefault();
+  const form   = e.target;
+  const btn    = form.querySelector('.eq-submit');
+  const inputs = [...form.querySelectorAll('input,textarea,select')];
+  btn.disabled = true;
+  btn.textContent = '⏳ Sending…';
+
+  try {
+    await window._addDoc(window._collection(window._db, 'enquiries'), {
+      type,
+      name:    inputs[0]?.value || '',
+      contact: inputs[1]?.value || '',
+      detail:  inputs[2]?.value || '',
+      message: inputs[3]?.value || '',
+      submittedAt: window._serverTimestamp()
+    });
+    document.getElementById('success-' + type).style.display = 'block';
+    form.reset();
+    btn.textContent = '✅ Sent';
+  } catch(err) {
+    btn.textContent = '❌ Error — please call us';
+    btn.disabled = false;
+  }
+};
+</script>
+
+<script>
+/* ══════════════════════════════════════════════
+   UI HELPERS (non-module, run immediately)
+   ══════════════════════════════════════════════ */
+
+/* Scroll reveal */
+const obs = new IntersectionObserver(es => {
+  es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* Sticky + WhatsApp float */
+window.addEventListener('scroll', () => {
+  const vis = window.scrollY > 400;
+  document.getElementById('stickyBtn').classList.toggle('visible', vis);
+  document.getElementById('waBtn').classList.toggle('visible', vis);
+}, {passive:true});
+
+/* Smooth scroll */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+});
+
+/* Set min date to today */
+const dateInput = document.getElementById('f-date');
+if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+</script>
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.querySelector('.mobile-menu-toggle');
+      const navLinks = document.querySelector('.nav-links');
+      if (toggle && navLinks) {
+        toggle.addEventListener('click', () => {
+          navLinks.classList.toggle('active');
+          toggle.classList.toggle('active');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+

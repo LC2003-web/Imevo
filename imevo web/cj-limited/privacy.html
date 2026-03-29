@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Privacy Policy – IMEVO Limited Transport & Logistics</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --charcoal:#1C1C1E;--charcoal-l:#2C2C2E;
+  --navy:#0D1B2A;--navy-mid:#1A3050;
+  --brown:#7B4F2E;--brown-l:#A0673A;--brown-p:#C49A72;
+  --offwhite:#F7F4EF;--offwhite-d:#EDE9E2;
+  --white:#FFFFFF;--muted:#888880;
+  --border:rgba(123,79,46,0.18);
+  --fh:'Barlow Condensed',sans-serif;
+  --fb:'DM Sans',sans-serif;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--offwhite);color:var(--charcoal);overflow-x:hidden}
+
+/* TOPBAR */
+.topbar{background:var(--navy);color:rgba(255,255,255,.65);font-size:12px;padding:8px 0}
+.tb-i{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.topbar a{color:rgba(255,255,255,.65);text-decoration:none}
+.topbar a:hover{color:var(--brown-p)}
+.tbl,.tbr{display:flex;gap:24px}
+
+/* NAVBAR */
+nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(13,27,42,.08)}
+.nav-i{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lm{width:42px;height:42px;background:var(--brown);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:800;font-size:18px;color:#fff;flex-shrink:0}
+.logo-name{font-family:var(--fh);font-weight:800;font-size:20px;color:var(--navy);letter-spacing:1px;text-transform:uppercase}
+.logo-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.nav-links{display:flex;gap:4px;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--charcoal);font-size:14px;font-weight:500;padding:8px 14px;border-radius:4px;transition:.3s var(--ease)}
+.nav-links a:hover{color:var(--brown);background:rgba(123,79,46,.07)}
+.bcta{background:var(--brown)!important;color:#fff!important;padding:10px 22px!important;border-radius:4px!important;font-weight:600!important;font-size:13px!important;text-decoration:none!important}
+.bcta:hover{background:var(--brown-l)!important}
+
+/* PAGE HERO */
+.page-hero{background:var(--navy);padding:72px 0 60px;position:relative;overflow:hidden}
+.ph-lines{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0px,rgba(255,255,255,.025) 1px,transparent 1px,transparent 80px)}
+.ph-shield{position:absolute;right:80px;top:50%;transform:translateY(-50%);font-size:180px;opacity:.04;user-select:none;pointer-events:none}
+.ph-i{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 24px}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.38);margin-bottom:20px}
+.breadcrumb a{color:var(--brown-p);text-decoration:none}
+.breadcrumb a:hover{color:#fff}
+.bc-sep{color:rgba(255,255,255,.2)}
+.ph-tag{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--brown-p);margin-bottom:12px;display:block}
+.ph-i h1{font-family:var(--fh);font-size:clamp(42px,5.5vw,70px);font-weight:800;color:#fff;text-transform:uppercase;line-height:.95;letter-spacing:-1px;margin-bottom:18px}
+.ph-i h1 span{color:var(--brown-p)}
+.ph-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+.ph-meta-item{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.45)}
+.ph-meta-item strong{color:rgba(255,255,255,.8);font-weight:500}
+
+/* COMMITMENT STRIP */
+.commitment-strip{background:var(--brown);padding:20px 0}
+.cs-i{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cs-item{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.85)}
+.cs-item span{font-size:20px}
+
+/* LAYOUT */
+.page-body{max-width:1200px;margin:0 auto;padding:60px 24px 80px;display:grid;grid-template-columns:260px 1fr;gap:60px;align-items:start}
+
+/* SIDEBAR TOC */
+.toc{position:sticky;top:88px}
+.toc-title{font-family:var(--fh);font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.toc-list{list-style:none}
+.toc-list li{margin-bottom:2px}
+.toc-list a{display:block;font-size:13px;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:4px;border-left:2px solid transparent;transition:.2s var(--ease);line-height:1.4}
+.toc-list a:hover{color:var(--brown);background:rgba(123,79,46,.06);border-left-color:var(--brown)}
+.toc-list a.active{color:var(--brown);background:rgba(123,79,46,.08);border-left-color:var(--brown);font-weight:500}
+.toc-divider{height:1px;background:var(--border);margin:12px 0}
+.toc-actions{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.toc-action{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);text-decoration:none;padding:8px 12px;border:1px solid var(--border);border-radius:4px;transition:.2s var(--ease);cursor:pointer;background:none;width:100%;font-family:var(--fb)}
+.toc-action:hover{border-color:var(--brown);color:var(--brown)}
+.toc-related{margin-top:20px;padding:16px;background:var(--offwhite-d);border-radius:6px}
+.toc-related p{font-size:11px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.toc-related a{display:block;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 0;transition:.2s var(--ease)}
+.toc-related a:hover{color:var(--brown)}
+
+/* CONTENT */
+.pp-content{min-width:0}
+.pp-intro{background:var(--navy-mid);border-radius:8px;padding:26px 28px;margin-bottom:40px;border-left:4px solid var(--brown-p)}
+.pp-intro p{font-size:14px;color:rgba(255,255,255,.72);line-height:1.8}
+.pp-intro strong{color:var(--brown-p)}
+
+.pp-section{margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid var(--border)}
+.pp-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.section-num{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--brown);margin-bottom:8px;display:block}
+.section-title{font-family:var(--fh);font-size:28px;font-weight:800;color:var(--navy);text-transform:uppercase;letter-spacing:-.3px;margin-bottom:20px;line-height:1}
+.section-title span{color:var(--brown-p)}
+
+/* Typography */
+.pp-content p{font-size:15px;color:#444;line-height:1.85;margin-bottom:16px}
+.pp-content p:last-child{margin-bottom:0}
+.pp-content h4{font-family:var(--fh);font-size:17px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.3px;margin:26px 0 10px}
+.pp-content h4:first-child{margin-top:0}
+.pp-content ul,.pp-content ol{margin:14px 0 18px;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.pp-content ul li,.pp-content ol li{font-size:14px;color:#555;line-height:1.7;display:flex;gap:12px;align-items:flex-start}
+.pp-content ul li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--brown-p);flex-shrink:0;margin-top:8px}
+.pp-content ol{counter-reset:item}
+.pp-content ol li{counter-increment:item}
+.pp-content ol li::before{content:counter(item)'.';font-family:var(--fh);font-size:14px;font-weight:700;color:var(--brown);flex-shrink:0;min-width:20px}
+
+/* Callouts */
+.callout{border-radius:6px;padding:18px 20px;margin:20px 0;font-size:14px;line-height:1.7}
+.callout-warn{background:#FFF8E7;border-left:4px solid #E8A838;color:#7A5A00}
+.callout-warn strong{color:#5A3F00;display:block;margin-bottom:4px;font-family:var(--fh);font-size:15px;text-transform:uppercase;letter-spacing:.3px}
+.callout-info{background:#EDF4FF;border-left:4px solid #4285F4;color:#1A3A6B}
+.callout-info strong{color:#0D2550;display:block;margin-bottom:4px;font-family:var(--fh);font-size:15px;text-transform:uppercase;letter-spacing:.3px}
+.callout-green{background:#EEF8F2;border-left:4px solid #2E7D52;color:#1A4D30}
+.callout-green strong{color:#0D3320;display:block;margin-bottom:4px;font-family:var(--fh);font-size:15px;text-transform:uppercase;letter-spacing:.3px}
+.callout-important{background:#FEF0F0;border-left:4px solid #D95F5F;color:#7A1A1A}
+.callout-important strong{color:#5A0D0D;display:block;margin-bottom:4px;font-family:var(--fh);font-size:15px;text-transform:uppercase;letter-spacing:.3px}
+
+/* Data table */
+.data-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px}
+.data-table th{font-family:var(--fh);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);background:var(--offwhite)}
+.data-table td{padding:12px 14px;border-bottom:1px solid var(--offwhite-d);color:#444;vertical-align:top;line-height:1.6}
+.data-table td:first-child{font-weight:600;color:var(--navy);white-space:nowrap;width:180px}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(123,79,46,.025)}
+
+/* Rights grid */
+.rights-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.right-card{background:var(--offwhite-d);border:1px solid var(--border);border-radius:6px;padding:18px;transition:.25s var(--ease)}
+.right-card:hover{border-color:var(--brown-p);background:rgba(196,154,114,.06)}
+.rc-icon{font-size:24px;margin-bottom:10px;display:block}
+.rc-title{font-family:var(--fh);font-size:15px;font-weight:700;color:var(--navy);text-transform:uppercase;margin-bottom:6px}
+.rc-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* Contact card */
+.contact-card{background:var(--navy);border-radius:8px;padding:28px;margin-top:24px}
+.contact-card h4{font-family:var(--fh);font-size:20px;font-weight:800;color:#fff;text-transform:uppercase;margin-bottom:18px}
+.cc-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;font-size:13px;color:rgba(255,255,255,.55);line-height:1.5}
+.cc-row:last-child{margin-bottom:0}
+.cc-icon{color:var(--brown-p);flex-shrink:0;font-size:15px;margin-top:1px}
+.cc-row strong{display:block;font-size:13px;color:rgba(255,255,255,.85);font-weight:500}
+.cc-row a{color:var(--brown-p);text-decoration:none}
+.cc-row a:hover{color:#fff}
+
+/* FOOTER */
+footer{background:var(--navy);padding: 40px 0;}
+.footer-i{max-width:1200px;margin:0 auto;padding:0 24px 48px;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px}
+.fb p{font-size:13px;color:rgba(255,255,255,.38);line-height:1.8;margin:18px 0 22px}
+.social-links{display:flex;gap:10px}
+.sl{width:36px;height:36px;border:1px solid rgba(255,255,255,.14);border-radius:3px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.38);text-decoration:none;font-size:14px;transition:.3s var(--ease)}
+.sl:hover{border-color:var(--brown);color:var(--brown-p);background:rgba(123,79,46,.15)}
+.fc h4{font-family:var(--fh);font-size:14px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.07)}
+.fl{list-style:none}
+.fl li{margin-bottom:10px}
+.fl a{font-size:13px;color:rgba(255,255,255,.38);text-decoration:none;transition:.3s var(--ease)}
+.fl a:hover{color:var(--brown-p);padding-left:4px}
+.fci{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;font-size:13px;color:rgba(255,255,255,.38);line-height:1.5}
+.fci-icon{color:var(--brown-p);flex-shrink:0;font-size:14px;margin-top:1px}
+.nl-form{display:flex;margin-top:14px}
+.nl-inp{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-right:none;border-radius:3px 0 0 3px;padding:10px 14px;color:#fff;font-family:var(--fb);font-size:13px;outline:none}
+.nl-inp::placeholder{color:rgba(255,255,255,.25)}
+.nl-btn{background:var(--brown);border:none;border-radius:0 3px 3px 0;padding:10px 16px;color:#fff;cursor:pointer;font-size:16px;transition:.3s var(--ease)}
+.nl-btn:hover{background:var(--brown-l)}
+.footer-b{border-top:1px solid rgba(255,255,255,.07);padding:20px 24px;max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,.25);flex-wrap:wrap;gap:8px}
+.footer-b a{color:var(--brown-p);text-decoration:none}
+
+/* ── MOBILE NAVBAR ── */
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 101;
+}
+.mobile-menu-toggle span {
+  width: 100%;
+  height: 2.5px;
+  background: var(--navy);
+  border-radius: 2px;
+  transition: .3s ease;
+}
+.mobile-menu-toggle.active span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+.mobile-menu-toggle.active span:nth-child(2) { opacity: 0; }
+.mobile-menu-toggle.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .mobile-menu-toggle { display: flex; }
+  .nav-links {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    margin: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(13,27,42,0.1);
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    align-items: flex-start;
+    z-index: 100;
+  }
+  .nav-links.active { max-height: 400px; padding: 16px 24px 24px; border-bottom: 3px solid var(--brown); }
+  .nav-links li { width: 100%; border-bottom: 1px solid var(--border); }
+  .nav-links li:last-child { border-bottom: none; margin-top: 10px; }
+  .nav-links a { display: block; padding: 14px 0; font-size: 16px; width: 100%; }
+  .btn-cta { display: inline-block !important; width: auto !important; margin-top: 10px; }
+  .page-body{grid-template-columns:1fr;gap:40px}
+  .toc{position:static;display:none}
+  .rights-grid{grid-template-columns:1fr}
+  .footer-i{grid-template-columns:1fr 1fr}
+  
+  .cs-i{gap:12px}
+  .ph-shield{display:none}
+}
+@media(max-width:600px){
+  .footer-i{grid-template-columns:1fr}
+  .ph-meta{gap:14px}
+  .data-table td:first-child{width:120px}
+  .cs-item{font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav><div class="nav-i">
+  <a href="index.html" class="logo">
+    <div class="lm">IMEVO</div>
+    <div><div class="logo-name">IMEVO Limited</div><div class="logo-sub">Transport &amp; Logistics</div></div>
+      </a>
+    <button class="mobile-menu-toggle" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contacts.html">Contacts</a></li>
+      <li id="navArea"><a href="contacts.html#quote" class="btn-cta bcta">Request a Quote</a></li>
+    </ul>
+</div></nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="ph-lines"></div>
+  <div class="ph-shield">🔒</div>
+  <div class="ph-i">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span class="bc-sep">›</span><span>Privacy Policy</span>
+    </div>
+    <span class="ph-tag">Data Protection &amp; Privacy</span>
+    <h1>Privacy <span>Policy</span></h1>
+    <div class="ph-meta">
+      <div class="ph-meta-item">📅 <strong>Effective Date: 1 January 2025</strong></div>
+      <div class="ph-meta-item">🔄 <strong>Last Updated: 1 January 2025</strong></div>
+      <div class="ph-meta-item">⚖️ <strong>Kenya Data Protection Act, 2019</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- COMMITMENT STRIP -->
+<div class="commitment-strip">
+  <div class="cs-i">
+    <div class="cs-item"><span>🔒</span> We do not sell your data</div>
+    <div class="cs-item"><span>📧</span> No unsolicited marketing without consent</div>
+    <div class="cs-item"><span>🗑️</span> You can request deletion at any time</div>
+    <div class="cs-item"><span>📋</span> We only collect what we need</div>
+    <div class="cs-item"><span>🤝</span> Your data stays in Kenya where possible</div>
+  </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- SIDEBAR TOC -->
+  <aside class="toc">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li><a href="#p1" class="active">1. Who We Are</a></li>
+      <li><a href="#p2">2. Scope of This Policy</a></li>
+      <li><a href="#p3">3. Data We Collect</a></li>
+      <li><a href="#p4">4. How We Collect Data</a></li>
+      <li><a href="#p5">5. Legal Basis for Processing</a></li>
+      <li><a href="#p6">6. How We Use Your Data</a></li>
+      <li><a href="#p7">7. Who We Share Data With</a></li>
+      <li><a href="#p8">8. International Transfers</a></li>
+      <li><a href="#p9">9. Data Retention</a></li>
+      <li><a href="#p10">10. Your Rights</a></li>
+      <li><a href="#p11">11. Cookies &amp; Website Data</a></li>
+      <li><a href="#p12">12. Children's Privacy</a></li>
+      <li><a href="#p13">13. Security Measures</a></li>
+      <li><a href="#p14">14. Third-Party Links</a></li>
+      <li><a href="#p15">15. Changes to This Policy</a></li>
+      <li><a href="#p16">16. How to Contact Us</a></li>
+    </ul>
+    <div class="toc-divider"></div>
+    <div class="toc-actions">
+      <button class="toc-action" onclick="window.print()">🖨️ Print / Save PDF</button>
+      <a href="mailto:info@imevolimited.co.ke?subject=Data%20Rights%20Request" class="toc-action">✉️ Submit Data Request</a>
+    </div>
+    <div class="toc-related">
+      <p>Related Documents</p>
+      <a href="terms.html">→ Terms of Service</a>
+      <a href="contacts.html">→ Contact Us</a>
+    </div>
+  </aside>
+
+  <!-- POLICY CONTENT -->
+  <main class="pp-content">
+
+    <div class="pp-intro">
+      <p>IMEVO Limited is committed to protecting your personal information and being transparent about how we use it. This Privacy Policy explains what data we collect, why we collect it, how we use and protect it, and what rights you have under the <strong>Kenya Data Protection Act, 2019 (DPA 2019)</strong>. This Policy applies to all individuals whose personal data we process in the course of our business operations.</p>
+    </div>
+
+    <!-- SECTION 1 -->
+    <div class="pp-section" id="p1">
+      <span class="section-num">Section 01</span>
+      <h2 class="section-title">Who <span>We Are</span></h2>
+      <p>IMEVO Limited is a road freight, logistics, and waste paper collection company registered and operating in Kenya. We are a <strong>data controller</strong> as defined under the Kenya Data Protection Act, 2019, meaning we determine the purposes and means by which personal data is processed in connection with our services.</p>
+      <table class="data-table">
+        <thead><tr><th>Detail</th><th>Information</th></tr></thead>
+        <tbody>
+          <tr><td>Company Name</td><td>IMEVO Limited</td></tr>
+          <tr><td>Business Type</td><td>Road freight, logistics, and waste paper collection</td></tr>
+          <tr><td>Registered Address</td><td>Industrial Area, Nairobi, Kenya · P.O Box 00100</td></tr>
+          <tr><td>Data Controller Contact</td><td><a href="mailto:info@imevolimited.co.ke">info@imevolimited.co.ke</a></td></tr>
+          <tr><td>Phone</td><td><a href="tel:+254700000000">+254 700 000 000</a></td></tr>
+          <tr><td>Operating Hours</td><td>Monday – Saturday: 07:00 – 18:00 EAT</td></tr>
+          <tr><td>Regulatory Framework</td><td>Kenya Data Protection Act, 2019 (No. 24 of 2019)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="pp-section" id="p2">
+      <span class="section-num">Section 02</span>
+      <h2 class="section-title">Scope of <span>This Policy</span></h2>
+      <p>This Privacy Policy applies to all personal data processed by IMEVO Limited in connection with:</p>
+      <ul>
+        <li>Clients and prospective clients who engage or enquire about our transport, logistics, or waste paper collection services</li>
+        <li>Consignees and third parties whose details are provided to us in connection with a delivery or collection</li>
+        <li>Visitors to our website at www.cjlimited.co.ke</li>
+        <li>Individuals who contact us via telephone, email, WhatsApp, or any other communication channel</li>
+        <li>Individuals whose data is shared with us by our clients for the purpose of executing a service booking</li>
+      </ul>
+      <p>This Policy does not apply to the personal data of IMEVO Limited employees, which is governed by a separate internal data protection policy.</p>
+      <div class="callout callout-info">
+        <strong>Data Processor Note</strong>
+        Where IMEVO Limited processes personal data on behalf of another organisation acting as a data controller (for example, a corporate client providing its employees' delivery addresses), IMEVO Limited acts as a data processor and will process that data only in accordance with the data controller's documented instructions.
+      </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="pp-section" id="p3">
+      <span class="section-num">Section 03</span>
+      <h2 class="section-title">Data We <span>Collect</span></h2>
+      <p>We collect only the personal data that is necessary to provide our services effectively and to comply with our legal obligations. The categories of personal data we collect include:</p>
+      <h4>3.1 Identity & Contact Data</h4>
+      <ul>
+        <li>Full name</li>
+        <li>Job title and company or organisation name</li>
+        <li>Physical address (collection address, delivery address, business address)</li>
+        <li>Email address</li>
+        <li>Telephone number and WhatsApp number</li>
+      </ul>
+      <h4>3.2 Transaction & Service Data</h4>
+      <ul>
+        <li>Details of services requested and provided, including cargo descriptions, weights, and routes</li>
+        <li>Booking reference numbers and delivery confirmations</li>
+        <li>Invoice records, payment history, and billing information</li>
+        <li>Communication records related to service delivery (calls, messages, emails)</li>
+        <li>Delivery signatures and proof-of-delivery records</li>
+      </ul>
+      <h4>3.3 Authentication Data (Website Users)</h4>
+      <ul>
+        <li>Google account display name and email address (where Google Sign-In is used on our website)</li>
+        <li>Google account profile photograph (if provided by your Google account)</li>
+        <li>Google account unique identifier (UID) for session management</li>
+      </ul>
+      <h4>3.4 Website Usage Data</h4>
+      <ul>
+        <li>IP address and approximate geographic location derived from IP</li>
+        <li>Browser type and version, operating system, and device type</li>
+        <li>Pages visited, time spent on pages, and navigation paths</li>
+        <li>Referring website URL</li>
+      </ul>
+      <h4>3.5 Waste Paper Collection Data</h4>
+      <ul>
+        <li>Business name and collection address</li>
+        <li>Contact person details</li>
+        <li>Volume and grade of paper waste collected per collection</li>
+        <li>Payment records (M-Pesa transaction references, bank details where applicable)</li>
+      </ul>
+      <div class="callout callout-green">
+        <strong>Data Minimisation Commitment</strong>
+        IMEVO Limited is committed to the principle of data minimisation under the DPA 2019. We do not collect personal data that is not necessary for the purposes described in this Policy. We do not collect sensitive personal data (such as national ID numbers, health data, or financial account credentials) unless expressly required and consented to for a specific purpose.
+      </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="pp-section" id="p4">
+      <span class="section-num">Section 04</span>
+      <h2 class="section-title">How We <span>Collect Data</span></h2>
+      <p>We collect personal data through the following channels:</p>
+      <h4>4.1 Directly From You</h4>
+      <ul>
+        <li>When you submit a quote request or booking through our website</li>
+        <li>When you call, email, or WhatsApp us to enquire about or book a service</li>
+        <li>When you sign a delivery note or collection receipt</li>
+        <li>When you sign in to our website using Google Sign-In</li>
+        <li>When you subscribe to our newsletter or communications</li>
+        <li>When you complete a feedback or enquiry form</li>
+      </ul>
+      <h4>4.2 From Third Parties</h4>
+      <ul>
+        <li>From client businesses who provide the details of their employees, customers, or consignees for the purpose of executing a delivery</li>
+        <li>From Google's OAuth authentication service when you choose to sign in with your Google account</li>
+        <li>From our third-party analytics provider (where website analytics are in use)</li>
+      </ul>
+      <h4>4.3 Automatically</h4>
+      <ul>
+        <li>Through cookies and similar tracking technologies on our website (see Section 11)</li>
+        <li>Through GPS vehicle tracking systems for fleet management purposes</li>
+        <li>Through our online booking and quote management systems</li>
+      </ul>
+      <div class="callout callout-warn">
+        <strong>Third-Party Data</strong>
+        If you provide us with personal data about another person (such as a consignee's contact details), you are responsible for ensuring that person is aware their data is being shared with IMEVO Limited and that you have a legitimate basis under applicable law to do so.
+      </div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="pp-section" id="p5">
+      <span class="section-num">Section 05</span>
+      <h2 class="section-title">Legal Basis for <span>Processing</span></h2>
+      <p>Under the Kenya Data Protection Act, 2019, every processing activity must have a lawful basis. IMEVO Limited processes personal data on the following lawful bases:</p>
+      <table class="data-table">
+        <thead><tr><th>Legal Basis</th><th>When We Rely On It</th></tr></thead>
+        <tbody>
+          <tr><td>Performance of a Contract</td><td>Processing necessary to fulfil a service booking — collecting your cargo, making a delivery, issuing an invoice, or completing a waste paper collection and payment.</td></tr>
+          <tr><td>Legitimate Interests</td><td>Improving our services, maintaining security of our systems, detecting and preventing fraud, managing client relationships, and analysing how our website is used. We ensure our interests are balanced against and do not override your rights.</td></tr>
+          <tr><td>Legal Obligation</td><td>Complying with tax laws (KRA requirements), responding to lawful requests from government authorities, and retaining financial records as required by statute.</td></tr>
+          <tr><td>Consent</td><td>Sending you newsletters, marketing communications, or service updates where you have opted in to receive them. You may withdraw consent at any time.</td></tr>
+          <tr><td>Vital Interests</td><td>In exceptional circumstances where processing is necessary to protect life or safety.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="pp-section" id="p6">
+      <span class="section-num">Section 06</span>
+      <h2 class="section-title">How We Use <span>Your Data</span></h2>
+      <p>We use the personal data we collect for the following specific purposes:</p>
+      <h4>6.1 Service Delivery</h4>
+      <ul>
+        <li>Processing and confirming service bookings and quote requests</li>
+        <li>Coordinating collection and delivery of consignments</li>
+        <li>Communicating delivery updates, tracking information, and status notifications via SMS, WhatsApp, or email</li>
+        <li>Completing waste paper collections and processing on-site payments</li>
+        <li>Managing cross-border documentation and customs requirements</li>
+      </ul>
+      <h4>6.2 Billing & Account Management</h4>
+      <ul>
+        <li>Issuing invoices and processing payments</li>
+        <li>Maintaining client account records</li>
+        <li>Chasing outstanding payments and managing credit accounts</li>
+        <li>Processing refunds where applicable</li>
+      </ul>
+      <h4>6.3 Customer Service & Communication</h4>
+      <ul>
+        <li>Responding to enquiries, complaints, and feedback</li>
+        <li>Notifying you of service changes, delays, or issues affecting your consignment</li>
+        <li>Sending service-related updates and operational communications</li>
+        <li>Managing your account on our website, including sign-in state</li>
+      </ul>
+      <h4>6.4 Safety & Security</h4>
+      <ul>
+        <li>GPS fleet tracking for driver safety, route optimisation, and consignment security</li>
+        <li>Verifying the identity of persons authorised to collect or receive consignments</li>
+        <li>Investigating incidents, accidents, or cargo damage claims</li>
+        <li>Preventing and detecting fraud or misuse of our services</li>
+      </ul>
+      <h4>6.5 Legal & Regulatory Compliance</h4>
+      <ul>
+        <li>Maintaining records required by the Kenya Revenue Authority</li>
+        <li>Complying with NEMA requirements in respect of waste paper operations</li>
+        <li>Responding to lawful requests from courts, regulators, or law enforcement authorities</li>
+        <li>Enforcing our Terms of Service and exercising or defending legal claims</li>
+      </ul>
+      <h4>6.6 Service Improvement</h4>
+      <ul>
+        <li>Analysing service usage patterns and client feedback to improve our operations</li>
+        <li>Monitoring website usage to improve functionality and user experience</li>
+        <li>Training staff using anonymised service data</li>
+      </ul>
+      <div class="callout callout-important">
+        <strong>No Automated Decision-Making</strong>
+        IMEVO Limited does not use your personal data for automated decision-making or profiling that produces legal or similarly significant effects on you. All service decisions involving your data are reviewed by a human member of our team.
+      </div>
+    </div>
+
+    <!-- SECTION 7 -->
+    <div class="pp-section" id="p7">
+      <span class="section-num">Section 07</span>
+      <h2 class="section-title">Who We Share <span>Data With</span></h2>
+      <p>IMEVO Limited does not sell, rent, or trade your personal data to any third party. We share your data only in the following limited circumstances:</p>
+      <h4>7.1 Service Partners</h4>
+      <p>Where necessary to fulfil a service booking, we may share relevant personal data with:</p>
+      <ul>
+        <li><strong>Clearing and forwarding agents</strong> — for cross-border consignments requiring customs documentation</li>
+        <li><strong>Sub-contracted drivers or partner transporters</strong> — only where IMEVO Limited engages a third-party carrier with the Client's knowledge, and only the minimum data necessary for delivery</li>
+        <li><strong>Recycling facilities</strong> — waste paper collection records shared with licensed recycling partners for compliance and payment verification</li>
+      </ul>
+      <h4>7.2 Technology & Infrastructure Providers</h4>
+      <ul>
+        <li><strong>Google Firebase</strong> — our website uses Google Firebase for hosting, authentication (Google Sign-In), and data storage. Firebase processes data under Google's data processing terms and is subject to Google's Privacy Policy. Data is processed in accordance with applicable privacy laws.</li>
+        <li><strong>Leaflet & OpenStreetMap</strong> — used on our website for route display. OpenStreetMap Foundation's privacy policy applies to map tile usage data, while routing may use the open-source OSRM project.</li>
+        <li><strong>SMS and WhatsApp services</strong> — communications platforms used to send delivery notifications. Only your phone number and relevant delivery reference are shared.</li>
+        <li><strong>Payment processors</strong> — M-Pesa (Safaricom) and banking institutions process payment transactions in accordance with their own privacy policies and applicable financial regulations.</li>
+      </ul>
+      <h4>7.3 Legal & Regulatory Disclosure</h4>
+      <p>We may disclose your personal data to government authorities, law enforcement agencies, courts, or regulatory bodies where we are required to do so by law, court order, or where such disclosure is necessary to protect the safety of persons or property.</p>
+      <h4>7.4 Business Transfers</h4>
+      <p>In the event of a merger, acquisition, or sale of all or part of IMEVO Limited's business, personal data held by us may be transferred to the acquiring entity as part of that transaction. You will be notified of any such transfer and of any changes to this Privacy Policy that result from it.</p>
+      <div class="callout callout-info">
+        <strong>Data Processing Agreements</strong>
+        All third parties with whom we share personal data are required to process it only in accordance with our instructions and in a manner consistent with the Kenya Data Protection Act, 2019. We do not permit third-party service providers to use your data for their own independent purposes.
+      </div>
+    </div>
+
+    <!-- SECTION 8 -->
+    <div class="pp-section" id="p8">
+      <span class="section-num">Section 08</span>
+      <h2 class="section-title">International <span>Transfers</span></h2>
+      <p>IMEVO Limited is a Kenyan company and processes most of its data within Kenya. However, some of the technology providers we rely on may process data on servers located outside Kenya, including in the United States and the European Union (notably Google Firebase and open-source mapping infrastructure).</p>
+      <p>Where personal data is transferred outside Kenya, IMEVO Limited ensures that such transfers are made in accordance with Section 48 of the Kenya Data Protection Act, 2019, which requires that the recipient country or organisation provides an adequate level of data protection. For transfers involving Google services, this is achieved through Google's standard contractual clauses, their certification under applicable international data transfer frameworks, and their compliance with data protection laws in the jurisdictions where they operate.</p>
+      <div class="callout callout-warn">
+        <strong>Cross-Border Logistics</strong>
+        For cross-border shipments into Uganda, Tanzania, Rwanda, or other countries, it is necessary to share consignment and consignee data with customs authorities and clearing agents in those jurisdictions. Such sharing is required by law and constitutes a legal obligation transfer under the DPA 2019.
+      </div>
+    </div>
+
+    <!-- SECTION 9 -->
+    <div class="pp-section" id="p9">
+      <span class="section-num">Section 09</span>
+      <h2 class="section-title">Data <span>Retention</span></h2>
+      <p>IMEVO Limited retains personal data only for as long as is necessary for the purposes for which it was collected, or as required by applicable law. Our retention periods are as follows:</p>
+      <table class="data-table">
+        <thead><tr><th>Data Category</th><th>Retention Period</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td>Client & booking records</td><td>7 years from last transaction</td><td>KRA statutory requirement for financial records</td></tr>
+          <tr><td>Invoice & payment records</td><td>7 years from date of invoice</td><td>Tax Act and Companies Act obligations</td></tr>
+          <tr><td>Delivery notes & PODs</td><td>3 years from delivery date</td><td>Claims limitation period under Kenyan law</td></tr>
+          <tr><td>Quote requests (unconverted)</td><td>12 months from submission</td><td>Client follow-up and service improvement</td></tr>
+          <tr><td>Website account data (Google Sign-In)</td><td>Duration of account + 12 months after last login</td><td>Account management</td></tr>
+          <tr><td>Waste paper collection records</td><td>7 years from collection date</td><td>NEMA compliance and KRA requirements</td></tr>
+          <tr><td>Marketing consent records</td><td>Until consent is withdrawn + 1 year</td><td>Evidence of lawful basis for marketing</td></tr>
+          <tr><td>CCTV footage (depot/vehicles)</td><td>30 days unless incident reported</td><td>Security and claims investigation</td></tr>
+          <tr><td>Customer service communications</td><td>2 years from last interaction</td><td>Complaints handling and service quality</td></tr>
+        </tbody>
+      </table>
+      <p>At the end of the applicable retention period, personal data is securely deleted or anonymised such that it can no longer be used to identify any individual.</p>
+    </div>
+
+    <!-- SECTION 10 -->
+    <div class="pp-section" id="p10">
+      <span class="section-num">Section 10</span>
+      <h2 class="section-title">Your <span>Rights</span></h2>
+      <p>Under the Kenya Data Protection Act, 2019, you have the following rights in relation to your personal data held by IMEVO Limited. These rights are subject to certain legal exemptions and limitations, but we will always aim to respond promptly and fairly to any request you make.</p>
+      <div class="rights-grid">
+        <div class="right-card">
+          <span class="rc-icon">👁️</span>
+          <div class="rc-title">Right of Access</div>
+          <div class="rc-desc">You may request a copy of all personal data IMEVO Limited holds about you, along with information about how it is being used.</div>
+        </div>
+        <div class="right-card">
+          <span class="rc-icon">✏️</span>
+          <div class="rc-title">Right to Rectification</div>
+          <div class="rc-desc">You may ask us to correct any inaccurate or incomplete personal data we hold about you without undue delay.</div>
+        </div>
+        <div class="right-card">
+          <span class="rc-icon">🗑️</span>
+          <div class="rc-title">Right to Erasure</div>
+          <div class="rc-desc">You may request the deletion of your personal data where it is no longer necessary for the purpose it was collected, or where you have withdrawn consent.</div>
+        </div>
+        <div class="right-card">
+          <span class="rc-icon">⏸️</span>
+          <div class="rc-title">Right to Restrict Processing</div>
+          <div class="rc-desc">You may ask us to restrict how we use your data in certain circumstances, such as while a dispute or accuracy challenge is being resolved.</div>
+        </div>
+        <div class="right-card">
+          <span class="rc-icon">📦</span>
+          <div class="rc-title">Right to Data Portability</div>
+          <div class="rc-desc">Where processing is based on your consent or a contract, you may request a machine-readable copy of data you have provided to us.</div>
+        </div>
+        <div class="right-card">
+          <span class="rc-icon">🚫</span>
+          <div class="rc-title">Right to Object</div>
+          <div class="rc-desc">You may object to processing based on legitimate interests or for direct marketing purposes. We will stop processing unless we have compelling grounds to continue.</div>
+        </div>
+        <div class="right-card">
+          <span class="rc-icon">↩️</span>
+          <div class="rc-title">Right to Withdraw Consent</div>
+          <div class="rc-desc">Where processing is based on your consent, you may withdraw it at any time. Withdrawal does not affect the lawfulness of prior processing.</div>
+        </div>
+        <div class="right-card">
+          <span class="rc-icon">⚖️</span>
+          <div class="rc-title">Right to Complain</div>
+          <div class="rc-desc">You may lodge a complaint with the Office of the Data Protection Commissioner of Kenya if you believe your rights have been violated.</div>
+        </div>
+      </div>
+      <h4>How to Exercise Your Rights</h4>
+      <p>To exercise any of the rights above, please send a written request to <a href="mailto:info@imevolimited.co.ke" style="color:var(--brown);font-weight:500">info@imevolimited.co.ke</a> with the subject line <em>"Data Rights Request"</em>. Include your full name, contact details, and a clear description of the right you wish to exercise. We may ask you to verify your identity before processing the request.</p>
+      <p>We will acknowledge your request within three (3) business days and provide a substantive response within thirty (30) days of receipt. Where the request is complex or numerous, we may extend this period by a further thirty (30) days, and will notify you accordingly.</p>
+      <div class="callout callout-info">
+        <strong>Office of the Data Protection Commissioner</strong>
+        If you are not satisfied with our response to a data rights request, you have the right to lodge a complaint with the Office of the Data Protection Commissioner of Kenya (ODPC). You can contact the ODPC at <strong>www.odpc.go.ke</strong> or by writing to: Office of the Data Protection Commissioner, P.O Box 100, Nairobi, Kenya.
+      </div>
+    </div>
+
+    <!-- SECTION 11 -->
+    <div class="pp-section" id="p11">
+      <span class="section-num">Section 11</span>
+      <h2 class="section-title">Cookies &amp; <span>Website Data</span></h2>
+      <h4>11.1 What Are Cookies</h4>
+      <p>Cookies are small text files placed on your device by a website when you visit it. They are used to store information about your visit and preferences to improve your experience on subsequent visits.</p>
+      <h4>11.2 Cookies We Use</h4>
+      <table class="data-table">
+        <thead><tr><th>Cookie Type</th><th>Purpose</th><th>Duration</th></tr></thead>
+        <tbody>
+          <tr><td>Strictly Necessary</td><td>Essential for the website to function, including authentication session cookies (Google Sign-In) and security tokens. Cannot be disabled.</td><td>Session / up to 1 year</td></tr>
+          <tr><td>Functional</td><td>Remembering your preferences such as language or previously viewed pages. Not used for tracking.</td><td>Up to 1 year</td></tr>
+          <tr><td>Analytics</td><td>Where analytics are active, used to understand how visitors use the website (pages viewed, time on site). Data is aggregated and anonymised where possible.</td><td>Up to 2 years</td></tr>
+        </tbody>
+      </table>
+      <h4>11.3 Google Firebase Cookies</h4>
+      <p>Our website uses Google Firebase for authentication and hosting. Firebase may set cookies or use local storage in your browser to maintain your sign-in state when you use Google Sign-In. These are governed by Google's Privacy Policy and Cookie Policy.</p>
+      <h4>11.4 Managing Cookies</h4>
+      <p>You can control cookie settings through your browser preferences. Most browsers allow you to refuse cookies, delete existing cookies, and set preferences for certain websites. Disabling cookies may affect the functionality of our website, including the ability to sign in.</p>
+    </div>
+
+    <!-- SECTION 12 -->
+    <div class="pp-section" id="p12">
+      <span class="section-num">Section 12</span>
+      <h2 class="section-title">Children's <span>Privacy</span></h2>
+      <p>IMEVO Limited's services are directed exclusively at businesses and commercial entities. We do not knowingly collect personal data from individuals under the age of eighteen (18). Our website and services are not designed for or targeted at children.</p>
+      <p>If we become aware that we have inadvertently collected personal data from a child under eighteen without appropriate parental or guardian consent, we will take prompt steps to delete that data from our systems. If you believe that a child's data has been provided to us without consent, please contact us immediately at <a href="mailto:info@imevolimited.co.ke" style="color:var(--brown);font-weight:500">info@imevolimited.co.ke</a>.</p>
+    </div>
+
+    <!-- SECTION 13 -->
+    <div class="pp-section" id="p13">
+      <span class="section-num">Section 13</span>
+      <h2 class="section-title">Security <span>Measures</span></h2>
+      <p>IMEVO Limited takes the security of your personal data seriously and has implemented the following technical and organisational measures to protect it against unauthorised access, accidental loss, alteration, or disclosure:</p>
+      <h4>Technical Measures</h4>
+      <ul>
+        <li>HTTPS encryption for all data transmitted to and from our website</li>
+        <li>Firebase Authentication for secure user sign-in with Google OAuth 2.0</li>
+        <li>Firestore database security rules restricting data access to authorised operations only</li>
+        <li>Password-protected internal systems with access controls based on staff roles</li>
+        <li>Regular software updates and security patches on all systems handling personal data</li>
+      </ul>
+      <h4>Organisational Measures</h4>
+      <ul>
+        <li>Access to personal data limited to staff members who require it to perform their duties</li>
+        <li>Staff training on data protection responsibilities and information security</li>
+        <li>Confidentiality obligations in contracts with all staff and service providers handling personal data</li>
+        <li>Incident response procedures for identifying, reporting, and managing data breaches</li>
+      </ul>
+      <h4>Data Breach Notification</h4>
+      <p>In the event of a personal data breach that is likely to result in a risk to the rights and freedoms of individuals, IMEVO Limited will notify the Office of the Data Protection Commissioner within seventy-two (72) hours of becoming aware of the breach, in accordance with Section 43 of the Kenya Data Protection Act, 2019. Where the breach is likely to result in a high risk to affected individuals, we will also notify those individuals directly without undue delay.</p>
+      <div class="callout callout-warn">
+        <strong>No Absolute Guarantee</strong>
+        While IMEVO Limited takes all reasonable steps to protect your personal data, no method of transmission over the internet or electronic storage is completely secure. We cannot guarantee absolute security and encourage you to take steps to protect your own information, such as using strong, unique passwords and keeping your contact details up to date with us.
+      </div>
+    </div>
+
+    <!-- SECTION 14 -->
+    <div class="pp-section" id="p14">
+      <span class="section-num">Section 14</span>
+      <h2 class="section-title">Third-Party <span>Links</span></h2>
+      <p>Our website may contain links to third-party websites, applications, or services — including WhatsApp and payment platforms. This Privacy Policy applies only to IMEVO Limited's own website and services. We are not responsible for the privacy practices of any third-party website or service, and we encourage you to read the privacy policy of every website you visit.</p>
+      <p>The presence of a link to a third-party website on our website does not constitute an endorsement or recommendation by IMEVO Limited of that website, its content, or its privacy practices.</p>
+    </div>
+
+    <!-- SECTION 15 -->
+    <div class="pp-section" id="p15">
+      <span class="section-num">Section 15</span>
+      <h2 class="section-title">Changes to <span>This Policy</span></h2>
+      <p>IMEVO Limited reserves the right to update this Privacy Policy at any time to reflect changes in our data practices, applicable law, or the services we offer. The effective date at the top of this document will be updated whenever a material change is made.</p>
+      <p>Where a change is material — meaning it significantly affects your rights or the way we use your data — we will notify you by email (if we hold your email address) or by placing a prominent notice on our website at least fourteen (14) days before the change takes effect. Your continued use of our services after the effective date of any revision constitutes acceptance of the updated Policy.</p>
+      <div class="callout callout-info">
+        <strong>Staying Informed</strong>
+        We recommend reviewing this Privacy Policy periodically. The most current version is always available at www.cjlimited.co.ke/privacy. If you have any questions about changes to this Policy, please contact us before continuing to use our services.
+      </div>
+    </div>
+
+    <!-- SECTION 16 -->
+    <div class="pp-section" id="p16">
+      <span class="section-num">Section 16</span>
+      <h2 class="section-title">How to <span>Contact Us</span></h2>
+      <p>If you have any questions, concerns, or requests relating to this Privacy Policy or the way IMEVO Limited handles your personal data, please contact us through any of the following channels:</p>
+      <div class="contact-card">
+        <h4>IMEVO Limited — Data Protection Officer</h4>
+        <div class="cc-row"><span class="cc-icon"><i class="fa-solid fa-location-dot"></i></span><div><strong>Address</strong><span>Industrial Area, Nairobi, Kenya · P.O Box 00100</span></div></div>
+        <div class="cc-row"><span class="cc-icon">✉️</span><div><strong>Email (preferred for data requests)</strong><a href="mailto:info@imevolimited.co.ke">info@imevolimited.co.ke</a></div></div>
+        <div class="cc-row"><span class="cc-icon">📞</span><div><strong>Phone</strong><a href="tel:+254700000000">+254 700 000 000</a> · Mon–Sat 07:00–18:00</div></div>
+        <div class="cc-row"><span class="cc-icon">💬</span><div><strong>WhatsApp</strong><a href="https://wa.me/254700000000" target="_blank">+254 700 000 000</a></div></div>
+      </div>
+      <div class="callout callout-green" style="margin-top:24px">
+        <strong>Your Privacy Matters to Us</strong>
+        IMEVO Limited treats every data rights request and privacy concern seriously. We are committed to responding fairly, transparently, and promptly. If you are not satisfied with our response, you have the right to escalate your complaint to the Office of the Data Protection Commissioner of Kenya at <strong>www.odpc.go.ke</strong>.
+      </div>
+      <p style="margin-top:24px;font-size:13px;color:var(--muted);line-height:1.7">This Privacy Policy was prepared in accordance with the Kenya Data Protection Act, 2019 (No. 24 of 2019) and is effective as at the date stated herein. Nothing in this Policy constitutes legal advice. IMEVO Limited recommends that clients with specific legal questions about their data rights consult a qualified advocate.</p>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-i">
+    <div class="fb">
+      <a href="index.html" class="logo">
+        <div class="lm">IMEVO</div>
+        <div><div class="logo-name" style="color:#fff">IMEVO Limited</div><div class="logo-sub">Transport &amp; Logistics</div></div>
+      </a>
+      <p>Kenya's dependable partner for road freight, supply chain management, and responsible waste paper collection.</p>
+      <div class="social-links">
+        <a href="#" class="sl">f</a><a href="#" class="sl">𝕏</a><a href="#" class="sl">in</a><a href="#" class="sl">📱</a>
+      </div>
+    </div>
+    <div class="fc">
+      <h4>Navigation</h4>
+      <ul class="fl">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+        <li><a href="contacts.html#quote">Request a Quote</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h4>Legal</h4>
+      <ul class="fl">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+        <li><a href="contacts.html#quote">Request a Quote</a></li>
+      </ul>
+      <h4 style="margin-top:20px">Get in Touch</h4>
+      <div class="fci"><span class="fci-icon">📞</span><span><a href="tel:+254700000000" style="color:inherit;text-decoration:none">+254 700 000 000</a></span></div>
+      <div class="fci"><span class="fci-icon">✉️</span><span><a href="mailto:info@imevolimited.co.ke" style="color:inherit;text-decoration:none">info@imevolimited.co.ke</a></span></div>
+    </div>
+    <div class="fc">
+      <h4>Stay Updated</h4>
+      <p style="font-size:13px;color:rgba(255,255,255,.38);margin-bottom:4px">Sign up for route updates and company news.</p>
+      <div class="nl-form">
+        <input type="email" class="nl-inp" placeholder="Your email"/>
+        <button class="nl-btn">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-b">
+    <span>�&copy; <script>document.write(new Date().getFullYear())</script> IMEVO Limited. All rights reserved.</span>
+    <span><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></span>
+  </div>
+</footer>
+
+<script>
+/* TOC scroll-spy */
+const sections = document.querySelectorAll('.pp-section');
+const tocLinks  = document.querySelectorAll('.toc-list a');
+
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = '#' + e.target.id;
+      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+sections.forEach(s => spy.observe(s));
+
+/* Smooth TOC clicks */
+tocLinks.forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const toggle = document.querySelector('.mobile-menu-toggle');
+      const navLinks = document.querySelector('.nav-links');
+      if (toggle && navLinks) {
+        toggle.addEventListener('click', () => {
+          navLinks.classList.toggle('active');
+          toggle.classList.toggle('active');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+
